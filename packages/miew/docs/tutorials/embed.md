@@ -1,12 +1,15 @@
 # Embedding the Viewer
 
-Miew is available as a [UMD module] thus being compatible with the
-most popular module loading schemes:
+Miew is available as a [UMD module] and is also distributed as a bundled browser build,
+so it works with the most popular module loading schemes:
 
   - `<script>` tag defining a global variable `Miew`,
   - [Require.js] AMD module `Miew`,
   - CommonJS module for [Node.js], [Browserify], and [Webpack],
   - ES2015 module for [Rollup].
+
+The browser bundle already includes the required third-party dependencies (including Three.js),
+so you usually do not need to load `three` or `lodash` separately in the browser.
 
 Please note that Miew does not work under [Node.js] directly since the major viewer requirement
 is WebGL rendering. However, you still can install it via [NPM] and `require` it in your
@@ -30,12 +33,10 @@ _index.html_
 <head>
   <meta charset="UTF-8">
   <title>Miew via Global</title>
-  
+
   <link rel="stylesheet" href="https://unpkg.com/miew@0.13.0/dist/Miew.min.css">
   <script src="https://unpkg.com/@babel/polyfill@7/dist/polyfill.min.js"></script>
-  <script src="https://unpkg.com/lodash@^4.18.1/lodash.js"></script>
-  <script src="https://unpkg.com/three@0.153.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/miew@0.13.0/dist/Miew.min.js"></script>
+  <script src="https://unpkg.com/miew@0.13.0/dist/Miew.bundle.min.js"></script>
 </head>
 <body>
   <h1>Use Miew via browser globals</h1>
@@ -73,13 +74,7 @@ _index.html_
   <div class="miew-container" style="width:640px; height:480px"></div>
 
   <script>
-    require.config({
-      paths: {
-        'lodash': 'https://unpkg.com/lodash@^4.18.1/lodash',
-        'three': 'https://unpkg.com/three@0.153.0/build/three.min',
-      }
-    });
-    require(['https://unpkg.com/miew@0.13.0/dist/Miew.min.js'], function(Miew) {
+    require(['https://unpkg.com/miew@0.13.0/dist/Miew.bundle.min.js'], function(Miew) {
       var viewer = new Miew({ load: '1CRN' });
       if (viewer.init()) {
         viewer.run();
