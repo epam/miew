@@ -3,7 +3,7 @@ See [AGENTS.md](../AGENTS.md) — single source of truth for full agent instruct
 <!-- CODE COMPLETION CACHE: The rules below are mirrored from AGENTS.md for inline code completion engines that do not load external files. -->
 
 ## Core Invariants
-- `packages/miew` is framework-agnostic pure ES6+ (Three.js 0.169). Never import React into core.
+- `packages/miew` is framework-agnostic pure ES6+ (Three.js 0.178). Never import React into core.
 - `packages/miew-app` and `packages/miew-react` use React 19, Redux Toolkit, and SCSS modules.
 - Explicitly dispose Three.js geometries, buffer attributes, and materials on teardown or mode rebuilds to avoid GPU memory leaks.
 
