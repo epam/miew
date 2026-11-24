@@ -37,7 +37,6 @@
     "build:examples": "ncp examples/ build/examples/ && run-s 'build:examples:*'",
     "build:examples:viewer": "mkdirp build/v && ncp examples/fullscreen.html build/v/index.html",
     "build:examples:webpack": "cd build/examples/ && webpack --mode production --config miew_via_webpack.config.js",
-    "build:examples:browserify": "cd build/examples/ && browserify -e miew_via_browserify.js -o miew_via_browserify.bundle.js",
     "build:examples:react": "cd build/examples/ && webpack --mode production --config miew_via_react.config.js",
     "build:docs": "jsdoc -c jsdoc.config.js",
     "demo": "node tools/serve.mjs",
@@ -84,7 +83,7 @@
   },
   "dependencies": {
     "lodash": "^4.18.1",
-    "three": "0.178.0"
+    "three": "0.184.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
