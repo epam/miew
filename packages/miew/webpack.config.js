@@ -1,6 +1,5 @@
 const path = require('path');
 const webpack = require('webpack');
-const yargs = require('yargs');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -14,7 +13,7 @@ const ignoreWarnings = [
 
 const resolvePath = (name) => path.resolve(__dirname, name);
 
-const configureDemo = (prod) => ({
+const configureDemo = (prod, env) => ({
   name: 'demo',
   entry: {
     demo: resolvePath('demo/scripts/index.js'),
@@ -63,7 +62,7 @@ const configureDemo = (prod) => ({
   plugins: [
     new webpack.DefinePlugin({
       PACKAGE_VERSION: JSON.stringify(version.combined),
-      COOKIE_PATH: JSON.stringify(yargs.argv.cookiePath),
+      COOKIE_PATH: JSON.stringify(env?.cookiePath),
       DEBUG: !prod,
     }),
     new webpack.IgnorePlugin({ resourceRegExp: /vertx/ }), // https://github.com/webpack/webpack/issues/353
@@ -219,5 +218,5 @@ module.exports = [
   (env, argv) => configureLib(argv.mode === 'production', 'miew', 'dist/[name].js', 'umd'),
   (env, argv) => configureLib(argv.mode === 'production', 'miew-min', 'dist/[name].min.js', 'umd', true),
   (env, argv) => configureLib(argv.mode === 'production', 'miew-module', 'dist/[name].module.js', 'module'),
-  (env, argv) => configureDemo(argv.mode === 'production'),
+  (env, argv) => configureDemo(argv.mode === 'production', env),
 ];
