@@ -23,18 +23,12 @@
   "packageManager": "yarn@3.6.3",
   "resolutions": {
     "jpeg-js": "^0.4.4",
-    "semver": "^7.8.5",
+    "semver": "^7.8.6",
     "underscore": "^1.13.8",
-    "serialize-javascript": "^7.0.7",
-    "diff": "^9.0.0",
-    "uuid": "^14.0.1",
+    "uuid": "^14.0.3",
     "uncontrollable": "^8.0.4",
-    "markdown-it": "^14.3.3",
-    "js-yaml": "^5.2.2",
-    "brace-expansion": "^1.1.17",
-    "body-parser": "^2.4.0",
+    "js-yaml": "^5.5.0",
     "bootstrap-switch-button-react@^1.2.0": "patch:bootstrap-switch-button-react@npm%3A1.2.0#./.yarn/patches/bootstrap-switch-button-react-npm-1.2.0-e97ab0d77d.patch",
-    "react-github-fork-ribbon@^0.7.1": "patch:react-github-fork-ribbon@npm%3A0.7.1#./.yarn/patches/react-github-fork-ribbon-npm-0.7.1-8a5e219e19.patch",
-    "@react-aria/ssr@^3.5.0": "patch:@react-aria/ssr@npm%3A3.8.0#./.yarn/patches/@react-aria-ssr-npm-3.8.0-845fb67bda.patch"
+    "react-github-fork-ribbon@^0.7.1": "patch:react-github-fork-ribbon@npm%3A0.7.1#./.yarn/patches/react-github-fork-ribbon-npm-0.7.1-8a5e219e19.patch"
   }
 }
