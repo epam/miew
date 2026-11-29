@@ -20,7 +20,7 @@ Guidance for AI coding agents working in the Miew monorepo.
 ## Context Pointers
 
 - `Architecture`: Data pipeline, package responsibilities, and Three.js scene graph lifecycle → [docs/agents/architecture.md](docs/agents/architecture.md)
-- `Code Style`: ESLint 9, SCSS modules, Stylelint 17, testing frameworks, and resource disposal → [docs/agents/code-style.md](docs/agents/code-style.md)
+- `Code Style`: ESLint 10, SCSS modules, Stylelint 18, testing frameworks, and resource disposal → [docs/agents/code-style.md](docs/agents/code-style.md)
 - `Domain Language`: Canonical terminology and forbidden synonyms → [CONTEXT.md](CONTEXT.md)
 - `Design System`: Visual tokens, UI architecture, responsive and touch guidelines → [DESIGN.md](DESIGN.md)
 - `Issue Tracker`: GitHub CLI operations and wayfinding workflow → [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md)
