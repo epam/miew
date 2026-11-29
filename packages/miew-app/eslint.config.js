@@ -8,7 +8,8 @@ const react = require("eslint-plugin-react");
 const js = require("@eslint/js");
 
 const {
-    fixupConfigRules,
+  fixupConfigRules,
+  fixupPluginRules,
 } = require("@eslint/compat");
 
 const {
@@ -52,7 +53,7 @@ module.exports = defineConfig([{
   },
 
   plugins: {
-    react,
+    react: fixupPluginRules(react),
   },
 
   // current deviations from AirBnB setup

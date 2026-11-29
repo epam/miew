@@ -495,7 +495,8 @@ function correctSelectorIdentifier(value) {
  * @returns{TypedArray} resulting concatenated array
  */
 function concatTypedArraysUnsafe(first, second) {
-  const result = new first.constructor(first.length + second.length);
+  const TypedArray = first.constructor;
+  const result = new TypedArray(first.length + second.length);
   result.set(first);
   result.set(second, first.length);
   return result;
@@ -513,7 +514,8 @@ function mergeTypedArraysUnsafe(array) {
   // count the size
   const size = array.reduce((acc, cur) => acc + cur.length, 0);
   // create combined array
-  const result = new array[0].constructor(size);
+  const TypedArray = array[0].constructor;
+  const result = new TypedArray(size);
   for (let i = 0, start = 0; i < array.length; i++) {
     const count = array[i].length;
     result.set(array[i], start);
