@@ -10,9 +10,10 @@ const PATTERNS = [
 
 const VERSION_FIELD = /^(\s*"version":\s*")([^"]*)(")/m;
 
-// Text files that may mention the released version. Generated or historical files are skipped.
+// Text files that may mention the released version. Generated or historical files are skipped,
+// and so is `tools/`: its tests use version strings as fixtures.
 const SCANNED_EXTENSIONS = /\.(md|html|json|js|jsx|mjs|cjs|ts|yml|yaml)$/;
-const SKIPPED_PATHS = /(^|\/)(dist|build|node_modules|\.yarn)\/|(^|\/)(CHANGELOG\.md|yarn\.lock)$|\.map$/;
+const SKIPPED_PATHS = /^tools\/|(^|\/)(dist|build|node_modules|\.yarn)\/|(^|\/)(CHANGELOG\.md|yarn\.lock)$|\.map$/;
 
 /** Should the tracked file be searched for version strings? */
 export function isVersionScanned(file) {

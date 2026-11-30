@@ -24,7 +24,10 @@ import {
 } from './release/versions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const YARN = process.platform === 'win32' ? 'yarn.cmd' : 'yarn';
+// The Yarn release pinned by `yarnPath` in .yarnrc.yml, started by node itself. This avoids the
+// `yarn.cmd` shim on Windows, which cannot be spawned without a shell.
+const YARN = { label: 'yarn', command: process.execPath, prefix: [path.join(ROOT, '.yarn/releases/yarn-3.6.3.cjs')] };
+const GIT = { label: 'git', command: 'git', prefix: [] };
 
 // All of them are released in lockstep. `publish` lists the ones that go to npm, in order:
 // `miew-react` depends on `miew`, so `miew` has to be on the registry first.
@@ -42,18 +45,16 @@ const write = (file, text) => fs.writeFileSync(abs(file), text);
 class ReleaseError extends Error {}
 const fail = (message) => { throw new ReleaseError(message); };
 
-function run(cmd, args, { cwd = ROOT, env = {}, capture = false, allowFailure = false } = {}) {
-  const shown = [cmd, ...args].join(' ');
+function run(program, args, { cwd = ROOT, env = {}, capture = false, allowFailure = false } = {}) {
+  const shown = [program.label, ...args].join(' ');
   if (!capture) {
     console.log(`$ ${shown}`);
   }
-  // Without a shell on Windows .cmd shims cannot be started, and arguments here are fixed or validated.
-  const result = spawnSync(cmd, args, {
+  const result = spawnSync(program.command, [...program.prefix, ...args], {
     cwd,
     env: { ...process.env, ...env },
     encoding: 'utf8',
     stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
-    shell: process.platform === 'win32',
   });
   if (result.error) {
     fail(`cannot run "${shown}": ${result.error.message}`);
@@ -64,7 +65,7 @@ function run(cmd, args, { cwd = ROOT, env = {}, capture = false, allowFailure = 
   return result;
 }
 
-const git = (...args) => run('git', args, { capture: true }).stdout.trim();
+const git = (...args) => run(GIT, args, { capture: true }).stdout.trim();
 
 function trackedFiles() {
   return git('ls-files', '-z').split('\0').filter(Boolean);
@@ -190,9 +191,10 @@ function check(expected) {
 
   // Anything left of the old version in the docs means prepare missed a spot.
   trackedFiles().filter(isVersionScanned).forEach((file) => {
-    findVersionStrings(read(file))
+    const stale = findVersionStrings(read(file))
       .filter((found) => found.version !== version)
-      .forEach((found) => problem(`${file}: ${found.kind} still points at ${found.version}`));
+      .map((found) => `${found.kind} still points at ${found.version}`);
+    new Set(stale).forEach((message) => problem(`${file}: ${message}`));
   });
 
   PUBLISHED.forEach((pkg) => {
@@ -212,14 +214,13 @@ function check(expected) {
 }
 
 function publish(options) {
-  // The value ends up on a command line that goes through a shell on Windows.
   if (options.otp !== undefined && !/^\d{6,10}$/.test(options.otp)) {
     fail('--otp must be the numeric one-time code from your authenticator');
   }
   const version = currentVersion();
   const tag = `v${version}`;
 
-  const tagCommit = run('git', ['rev-parse', '--verify', '--quiet', `${tag}^{commit}`], {
+  const tagCommit = run(GIT, ['rev-parse', '--verify', '--quiet', `${tag}^{commit}`], {
     capture: true, allowFailure: true,
   }).stdout.trim();
   if (!tagCommit) {
@@ -240,7 +241,7 @@ function publish(options) {
 
   if (options.dryRun) {
     console.log('Dry run, would publish:');
-    commands.forEach((args) => console.log(`  ${YARN} ${args.join(' ').replace(/--otp \S+/, '--otp ******')}`));
+    commands.forEach((args) => console.log(`  yarn ${args.join(' ').replace(/--otp \S+/, '--otp ******')}`));
     return;
   }
   commands.forEach((args) => run(YARN, args));

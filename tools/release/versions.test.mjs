@@ -84,6 +84,7 @@ test('isVersionScanned skips generated and historical files', () => {
   assert.ok(!isVersionScanned('packages/miew/CHANGELOG.md'));
   assert.ok(!isVersionScanned('packages/miew/dist/Miew.js'));
   assert.ok(!isVersionScanned('packages/miew/dist/Miew.js.map'));
+  assert.ok(!isVersionScanned('tools/release/versions.test.mjs'));
   assert.ok(!isVersionScanned('yarn.lock'));
   assert.ok(!isVersionScanned('.yarn/plugins/@yarnpkg/plugin-version.cjs'));
   assert.ok(!isVersionScanned('README.png'));
