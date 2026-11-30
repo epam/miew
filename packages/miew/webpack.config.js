@@ -147,7 +147,7 @@ const configureLib = (prod, libName, libFile, libType, minimize = false) => ({
       root: 'THREE',
     },
     lodash: {
-      module: 'lodash',
+      module: ['lodash', 'default'], // https://github.com/epam/miew/issues/715
       commonjs: 'lodash',
       commonjs2: 'lodash',
       amd: 'lodash',
