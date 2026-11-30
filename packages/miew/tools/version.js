@@ -2,6 +2,8 @@ const yargs = require('yargs');
 const { spawnSync } = require('child_process');
 const packageJson = require('../package.json');
 
+const argv = yargs(process.argv.slice(2)).help(false).version(false).parseSync();
+
 const version = {
   base: packageJson.version,
   date: new Date().toISOString()
@@ -9,7 +11,7 @@ const version = {
     .replace(/T/, '.'),
 };
 
-if (process.env.NODE_ENV === 'production' || yargs.argv.release) {
+if (process.env.NODE_ENV === 'production' || argv.release) {
   version.combined = version.base;
 } else {
   version.hash = (function () {

@@ -27,7 +27,8 @@ function createDerivativeMesh(mesh, values, layer) {
   const material = mesh.material.createInstance();
   material.setValues(values);
 
-  const newMesh = new mesh.constructor(mesh.geometry, material);
+  const Mesh = mesh.constructor;
+  const newMesh = new Mesh(mesh.geometry, material);
   newMesh.material.needsUpdate = true;
   newMesh.applyMatrix4(mesh.matrix);
   newMesh.layers.set(layer);
@@ -55,8 +56,9 @@ function applyTransformsToMeshes(root, mtc) {
   const meshTypes = [THREE.Mesh, THREE.LineSegments, THREE.Line];
   traverseMeshes(root, meshTypes, (mesh) => {
     mesh.applyMatrix4(mtc[0]);
+    const Mesh = mesh.constructor;
     for (let j = 1; j < mtcCount; ++j) {
-      const newMesh = new mesh.constructor(mesh.geometry, mesh.material);
+      const newMesh = new Mesh(mesh.geometry, mesh.material);
       mesh.parent.add(newMesh);
       newMesh.applyMatrix4(mtc[j]);
     }

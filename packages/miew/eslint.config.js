@@ -10,6 +10,7 @@ const js = require('@eslint/js');
 
 const {
   fixupConfigRules,
+  fixupPluginRules,
 } = require('@eslint/compat');
 
 const {
@@ -52,7 +53,7 @@ module.exports = defineConfig([{
   },
 
   plugins: {
-    react,
+    react: fixupPluginRules(react),
   },
 
   // current deviations from AirBnB setup
@@ -139,7 +140,6 @@ module.exports = defineConfig([{
 }, globalIgnores([
   'dist',
   'vendor',
-  '!**/.eslintrc.js',
   '!**/.mocharc.js',
   '!**/.stylelintrc.js',
 ])]);

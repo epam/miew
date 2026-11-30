@@ -9,7 +9,7 @@ Coding conventions, tooling standards, and testing patterns for the Miew monorep
 
 ## JavaScript & React Conventions
 
-- Follow the **Airbnb JavaScript Style Guide** via ESLint 9.
+- Follow the **Airbnb JavaScript Style Guide** via ESLint 10.
 - Use modern ES6+ features (arrow functions, destructuring, template literals, optional chaining).
 - In `packages/miew` (core):
   - Framework-agnostic pure ES6+.
@@ -22,7 +22,7 @@ Coding conventions, tooling standards, and testing patterns for the Miew monorep
 
 ## Formatting & Styling
 
-- **SCSS**: Stylelint 17 with `stylelint-config-standard-scss`.
+- **SCSS**: Stylelint 18 with `stylelint-config-standard-scss`.
 - **CSS Modules**: `.module.scss` for scoped component styling in `miew-app`.
 - **Prettier**: Configured in `miew-react`. Run `yarn lint-fix` to auto-format.
 
