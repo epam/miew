@@ -20,8 +20,9 @@ We adhere to the [Semantic Versioning] scheme. The major version number changes 
 API changes. While there is no external API specified yet it stays at zero for now.
 
 According to the Continuous Integration principles, all the development occurs inside
-the `main` branch, and we use the `latest` branch _for tagging_ released versions only.
-We rarely use public feature branches as they [go against CI/CD].
+the `main` branch, and released versions are tagged on `release/vX.Y.x` branches
+(see [Releasing a Version](#releasing-a-version)). We rarely use other public feature branches
+as they [go against CI/CD].
 
 There is a live [demo application] and [a set of examples] available.
 
@@ -185,64 +186,86 @@ yarn run ci
 
 ## Releasing a Version
 
-Unfortunately, it is still a semi-manual process.
+All packages (`miew`, `miew-react`, `miew-app` and the root) are released together under one
+version number. `miew` and `miew-react` are published to npm by hand, from a tag, with the
+scripts below (see `tools/release.mjs`). Yarn Berry does not run the npm `preversion`/`version`
+hooks, so nothing happens automatically on a version bump.
 
-1.  Ensure that you have a clean repo. Check the build pipeline etc.
+Releases are cut from a `release/vX.Y.x` branch, and the same branch is used later for hotfixes.
+`main` receives the result by a merge commit (not a squash), so that the tag stays reachable.
 
-        git status
-        yarn run ci
-        ...
+1.  Create the release branch from `main` and make sure the build is green.
 
-2.  Use npm to automatically increment version (patch, minor or major).
+        git switch main && git pull
+        git switch -c release/v0.0.x
+        yarn install --immutable
 
-        npm version patch
+    Write the release notes now or after the next step: describe the changes under `[Unreleased]`
+    in the `CHANGELOG.md` of each package. Examine the commit log and follow the links (PRs,
+    issues) to refresh the knowledge. Don't copy the log blindly, summarize, reword and reorder.
+    Use the following groups order: Added, Changed, Deprecated, Removed, Fixed, Security, Internal.
 
-3.  Manually update some files.
+        git log v0.0.1..HEAD --reverse --first-parent --pretty=format:"%as - %s (%an)"
 
-    -   Increment product version in the `sonar-project.properties` file.
+2.  Prepare the release. The working tree must be clean.
 
-    -   Examine the changes since the last version. Check the commit log and follow the external
-        links (PRs, issues) to refresh the knowledge.
+        yarn release:prepare 0.0.2
 
-            git log v0.0.1..HEAD --reverse \
-                --first-parent --pretty=format:"%as - %s (%an)"
+    This sets the version in all `package.json` files, turns `[Unreleased]` into `[0.0.2]` in
+    each package changelog (and fixes the links), updates the pinned `miew` versions in the
+    documentation (CDN links, `"miew": "x.y.z"`), and rebuilds the committed `packages/miew/dist/`
+    with `NODE_ENV=production`. That last part matters: other builds stamp the bundles with
+    `0.0.2+<date>.<hash>`, and `dist/` is used by people who copy the files without a package manager.
+    Nothing is committed, review the diff.
 
-    -   Update `CHANGELOG.md` file. Don't copy the git log blindly, summarize, reword and reorder. Use the following groups order:
+3.  Build and test everything, then verify that the result can be published.
 
-            ## [0.0.2] - 2000-01-01
-            ### Added
-            ### Changed
-            ### Deprecated
-            ### Removed
-            ### Fixed
-            ### Security
-            ### Internal
-            
-    -   Update unreleased link in `CHANGELOG.md` file.
-    
-            [Unreleased]: https://github.com/epam/miew/compare/v0.0.2...HEAD
+        yarn ci
+        yarn release:check
 
-    -   Replace the automatic commit and move the tag.
+    The check fails if the tree is dirty, a changelog is not rolled, a `dist/` banner is not exactly
+    the release version, an older version is left in the docs, or `miew`/`miew-react` would be
+    packed without `dist/` or `types/`. It does not build anything, run `yarn ci` first.
 
-            git add sonar-project.properties CHANGELOG.md 
-            git commit --amend
-            git tag -fa v0.0.2 -m "0.0.2"
+4.  Commit and tag.
 
-4.  Merge `main` into `latest` branch.
+        git add -A
+        git commit -m "Release v0.0.2"
+        git tag -a v0.0.2 -m "0.0.2"
 
-        git checkout latest
-        git merge --ff-only main
-        git checkout main
+5.  Publish from the tag. Log in to npm first (`yarn npm login`). The script refuses to run unless
+    `HEAD` is the tag and `release:check` passes. It publishes `miew` and then `miew-react`, which
+    depends on it. Use `--dry-run` to see what would happen.
 
-5.  Push updated branches and tags.
+        yarn release:publish --dry-run
+        yarn release:publish --otp 123456
 
-        git push origin main latest
-        git push --tags
+    `miew-react` depends on `miew` as `workspace:^`. Yarn replaces it with the real version when
+    packing, so always publish with `yarn`, not with `npm publish`.
 
-6.  Update a release description at https://github.com/epam/miew/releases. 
+6.  Push the branch and the tag.
+
+        git push origin release/v0.0.x v0.0.2
+
+7.  Merge the release branch into `main` with a merge commit, via a pull request.
+
+8.  Update a release description at https://github.com/epam/miew/releases.
 
     *  Press button `Draft a new release`.
     *  Select the new version tag among existing and fill in a description text box with new release link and list of changes (see `CHANGELOG.md`)
     *  Press `Publish`.
 
-Upon push, GitHub Actions build `main`, `latest` branches and `v0.0.2` tag. The tag automatically initiates NPM publish process if the build is successful.
+### Hotfixes
+
+Fix on the existing `release/vX.Y.x` branch, write the entry under `[Unreleased]`, and repeat steps
+2-8 with the next patch version, e.g. `yarn release:prepare 0.0.3`. Merge the branch back into
+`main` as usual. If a workaround on the release branch is not suitable for `main` (for example
+a hard-coded dependency range instead of `workspace:^`), say so in the pull request and resolve
+the conflict in favour of `main`, so that the workaround does not travel back by accident.
+
+### By hand
+
+If the scripts break, the steps are: set `version` in the four `package.json` files; roll the
+changelogs; update the version strings found by `git grep "unpkg.com/miew@"` and
+`git grep '"miew": "[0-9]'`; run `NODE_ENV=production yarn run build:js && NODE_ENV=production yarn run build:css && yarn run dist`
+in `packages/miew`; and publish with `yarn workspace <miew|miew-react> npm publish --access public`.
