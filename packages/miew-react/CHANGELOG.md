@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Internal
+
+- Update third-party dependencies, including Babel 8, ESLint 10, React 19.3 and webpack 5.113.
+
 ## [0.12.1] - 2026-11-02
 
 ### Fixed
