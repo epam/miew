@@ -32,8 +32,8 @@ or built with a bundler of your choice. For more details refer to:
     <meta charset="UTF-8" />
     <script src="https://unpkg.com/lodash@^4.18.1/lodash.js"></script>
     <script src="https://unpkg.com/three@0.153.0/build/three.min.js"></script>
-    <script src="https://unpkg.com/miew@0.12.0/dist/Miew.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/miew@0.12.0/dist/Miew.min.css" />
+    <script src="https://unpkg.com/miew@0.13.0/dist/Miew.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/miew@0.13.0/dist/Miew.min.css" />
   </head>
   <body>
     <div class="miew-container" style="width:640px; height:480px"></div>
