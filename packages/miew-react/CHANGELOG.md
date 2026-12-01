@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- Stop minifying the package build. Minification misplaced a `/*#__PURE__*/` annotation before a `return` statement,
+  which made Rollup and Vite print a warning in every application that used the package.
+
 ### Internal
 
 - Update third-party dependencies, including Babel 8, ESLint 10, React 19.3 and webpack 5.113.
