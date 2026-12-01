@@ -37,7 +37,7 @@ Note that the core library (`miew`) is framework-agnostic and does not depend on
 
 ### Core Technologies
 - **JavaScript ES6+**: Primary language for the core library
-- **Three.js 0.184.0**: 3D graphics rendering engine
+- **Three.js 0.187.0**: 3D graphics rendering engine
 - **WebGL**: Hardware-accelerated 3D graphics
 - **Lodash**: Utility library
 
