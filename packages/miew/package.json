@@ -81,7 +81,7 @@
   },
   "dependencies": {
     "lodash": "^4.18.1",
-    "three": "0.184.0"
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",

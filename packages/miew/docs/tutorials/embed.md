@@ -15,6 +15,12 @@ Please note that Miew does not work under [Node.js] directly since the major vie
 is WebGL rendering. However, you still can install it via [NPM] and `require` it in your
 browserify or webpack-based projects.
 
+When bundling Miew for the browser with [Webpack], [Rollup], or a similar tool, import the package
+by name (`import Miew from 'miew'`) or use `dist/Miew.module.js` directly. Avoid importing
+`dist/Miew.js` by path: it is the CommonJS/UMD build that requires `three`, and since Three.js 0.187
+its CommonJS entry calls `process.emitWarning`, which throws `ReferenceError: process is not defined`
+in the browser.
+
 [UMD module]: https://github.com/umdjs/umd
 [Require.js]: http://requirejs.org/
 [Node.js]: https://nodejs.org/
