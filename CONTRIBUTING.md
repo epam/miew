@@ -200,14 +200,16 @@ Releases are cut from a `release/vX.Y.x` branch, and the same branch is used lat
         git switch -c release/v0.0.x
         yarn install --immutable
 
-    Write the release notes now or after the next step: describe the changes under `[Unreleased]`
-    in the `CHANGELOG.md` of each package. Examine the commit log and follow the links (PRs,
-    issues) to refresh the knowledge. Don't copy the log blindly, summarize, reword and reorder.
+    Write the release notes before the next step and commit them: describe the changes under
+    `[Unreleased]` in the `CHANGELOG.md` of each package. Examine the commit log and follow the links
+    (PRs, issues) to refresh the knowledge. Don't copy the log blindly, summarize, reword and reorder.
     Use the following groups order: Added, Changed, Deprecated, Removed, Fixed, Security, Internal.
 
         git log v0.0.1..HEAD --reverse --first-parent --pretty=format:"%as - %s (%an)"
 
-2.  Prepare the release. The working tree must be clean.
+2.  Prepare the release. `prepare` refuses to run unless the working tree is clean (everything,
+    including the release notes, is committed), so that the release commit contains nothing but
+    the release changes.
 
         yarn release:prepare 0.0.2
 
@@ -225,8 +227,12 @@ Releases are cut from a `release/vX.Y.x` branch, and the same branch is used lat
 
     The check fails if a changelog is not rolled, a `dist/` banner is not exactly the release
     version, an older version is left in the docs, or `miew`/`miew-react` would be packed without
-    `dist/` or `types/`. It does not build anything, so run `yarn ci` first. It runs on the
-    uncommitted result of `prepare`, so it does not require a clean tree.
+    `dist/` or `types/`. It does not build anything, so run `yarn ci` first.
+
+    It runs on the uncommitted result of `prepare`, so the tree is dirty, but it must be dirty with
+    the release files only: the version files, the changelogs, the docs that pin a version and
+    `packages/miew/dist/`. Any other change or untracked file fails the check, because the next
+    step uses `git add -A`.
 
 4.  Commit and tag.
 

@@ -14,6 +14,7 @@ import { parseArgs } from 'node:util';
 
 import { checkBanner } from './release/banner.mjs';
 import { hasVersionSection, rollChangelog, unreleasedLinksTo } from './release/changelog.mjs';
+import { unexpectedChanges } from './release/tree.mjs';
 import {
   SEMVER,
   findVersionStrings,
@@ -66,6 +67,8 @@ function run(program, args, { cwd = ROOT, env = {}, capture = false, allowFailur
 }
 
 const git = (...args) => run(GIT, args, { capture: true }).stdout.trim();
+// Not trimmed: a leading space is part of the first entry of `git status` output.
+const gitRaw = (...args) => run(GIT, args, { capture: true }).stdout;
 
 function trackedFiles() {
   return git('ls-files', '-z').split('\0').filter(Boolean);
@@ -163,8 +166,20 @@ function check(expected) {
   const problems = [];
   const problem = (message) => problems.push(message);
 
-  // The tree is deliberately not required to be clean: `check` runs right after `prepare` and `yarn ci`,
-  // before the release is committed. `publish` demands a clean tree, as it packs the working tree.
+  // `check` runs after `prepare` and `yarn ci`, before the release is committed, so the tree is dirty by
+  // design. But only with the files the release is supposed to change: the runbook says `git add -A`,
+  // so a stray file or an unrelated edit would end up in the release commit.
+  const releaseFiles = {
+    files: new Set([
+      ...MANIFESTS,
+      ...CHANGELOGS,
+      ...trackedFiles().filter(isVersionScanned).filter((f) => findVersionStrings(read(f)).length > 0),
+    ]),
+    prefixes: ['packages/miew/dist/'],
+  };
+  unexpectedChanges(gitRaw('status', '--porcelain=v1', '-z', '-uall'), releaseFiles)
+    .forEach(({ status, file }) => problem(`unexpected change in the working tree: ${status.trim() || '?'} ${file}`
+      + ' (commit, revert or delete it before the release commit)'));
 
   CHANGELOGS.forEach((file) => {
     const text = read(file);
