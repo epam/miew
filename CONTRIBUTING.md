@@ -223,9 +223,10 @@ Releases are cut from a `release/vX.Y.x` branch, and the same branch is used lat
         yarn ci
         yarn release:check
 
-    The check fails if the tree is dirty, a changelog is not rolled, a `dist/` banner is not exactly
-    the release version, an older version is left in the docs, or `miew`/`miew-react` would be
-    packed without `dist/` or `types/`. It does not build anything, run `yarn ci` first.
+    The check fails if a changelog is not rolled, a `dist/` banner is not exactly the release
+    version, an older version is left in the docs, or `miew`/`miew-react` would be packed without
+    `dist/` or `types/`. It does not build anything, so run `yarn ci` first. It runs on the
+    uncommitted result of `prepare`, so it does not require a clean tree.
 
 4.  Commit and tag.
 
@@ -234,7 +235,7 @@ Releases are cut from a `release/vX.Y.x` branch, and the same branch is used lat
         git tag -a v0.0.2 -m "0.0.2"
 
 5.  Publish from the tag. Log in to npm first (`yarn npm login`). The script refuses to run unless
-    `HEAD` is the tag and `release:check` passes. It publishes `miew` and then `miew-react`, which
+    the tree is clean, `HEAD` is the tag and `release:check` passes. It publishes `miew` and then `miew-react`, which
     depends on it. Use `--dry-run` to see what would happen.
 
         yarn release:publish --dry-run

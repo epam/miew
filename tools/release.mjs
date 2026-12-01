@@ -163,10 +163,8 @@ function check(expected) {
   const problems = [];
   const problem = (message) => problems.push(message);
 
-  const status = git('status', '--porcelain');
-  if (status) {
-    problem(`working tree is not clean:\n${status.replace(/^/gm, '    ')}`);
-  }
+  // The tree is deliberately not required to be clean: `check` runs right after `prepare` and `yarn ci`,
+  // before the release is committed. `publish` demands a clean tree, as it packs the working tree.
 
   CHANGELOGS.forEach((file) => {
     const text = read(file);
@@ -217,6 +215,8 @@ function publish(options) {
   if (options.otp !== undefined && !/^\d{6,10}$/.test(options.otp)) {
     fail('--otp must be the numeric one-time code from your authenticator');
   }
+  // `yarn npm publish` packs the files on disk, so they have to be exactly what the tag contains.
+  requireCleanTree('publish');
   const version = currentVersion();
   const tag = `v${version}`;
 
