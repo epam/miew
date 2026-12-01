@@ -1,6 +1,6 @@
 {
   "name": "miew",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Miew - 3D Molecular Viewer",
   "author": "EPAM Systems, Inc.",
   "main": "dist/Miew.js",
@@ -44,9 +44,7 @@
     "show:cover": "node tools/open.mjs coverage/lcov-report/index.html",
     "show:docs": "node tools/open.mjs build/docs/index.html",
     "show:e2e": "node tools/open.mjs 'test/e2e/mismatch/*.html'",
-    "dist": "ncp build/dist/ dist/ && git add -A dist",
-    "preversion": "run-s lint test",
-    "version": "cross-env NODE_ENV=production run-s build:js build:css dist",
+    "dist": "ncp build/dist/ dist/",
     "jison": "node tools/jison.js 'src/utils/*.jison'",
     "jison:one": "node ./tools/jison.js"
   },

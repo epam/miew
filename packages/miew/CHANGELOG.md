@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-30
+
 ### Added
 
 - Add a description to the "Project an atom onto the canvas" example, explaining why the
@@ -18,11 +20,48 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   the structure per the format's default behavior; it only has an effect for formats with a
   genuine per-atom HETATM distinction (PDB, CIF, MMTF). Can be overridden per `load()` call via
   `opts.autoBonding`.
+- Add crystallographic unit cell display. The new `unitCell` setting (`false` by default) draws
+  the unit cell as a wireframe box around a complex that has cell parameters. The cell is read
+  from the `CRYST1` record in PDB files and from the `cell` and symmetry categories in mmCIF
+  files, and is available as `Complex#unitCell`. The `UnitCell` class is exported together with
+  the other `chem` classes.
+- Add zooming by mouse drag: hold `Ctrl` and drag with the left button, or drag with the middle
+  button. Moving the pointer vertically zooms the view.
+
+### Changed
+
+- **BREAKING CHANGE:** The `zooming` setting is now an object with `wheel`, `drag` and `touch`
+  flags, so each input can be switched off separately. Assigning a boolean, e.g.
+  `settings.set('zooming', false)` or `zooming=0` in a URL or script, still works and sets all
+  three flags. Code that reads `settings.now.zooming` as a boolean has to read the flags instead.
+- **BREAKING CHANGE:** `Ctrl` + left button drag now zooms instead of rotating the view.
+  `Alt` + `Ctrl` + drag still translates the selection as before.
 
 ### Fixed
 
 - Fix uncaught promise rejection when a load operation is cancelled. The `load()` promise now
   resolves normally on cancellation instead of rejecting with an unhandled error.
+- Fix the selection highlight staying in the scene after its structure is unloaded.
+- Fix the ESM bundle (`Miew.module.js`) importing lodash as `{ default as _ }`, which Next.js
+  and Turbopack could not resolve.
+- Fix `ParsingError` and `OutOfMemoryError` so that `instanceof` checks work when the library
+  is transpiled for older targets, and so that `OutOfMemoryError` carries its message from the
+  moment it is created.
+
+### Internal
+
+- Update supported Node.js versions to 22.13+, 24 and 26 (Node.js 20 is dropped), and update
+  GitHub Actions `checkout` and `setup-node` to v7.
+- Update third-party dependencies. The development tooling moved to new major versions: Babel 8,
+  ESLint 10, Stylelint 18, mocha 12, chai 6, webpack-dev-server 6, yargs 18 and others.
+  The runtime dependencies are unchanged.
+- Bump transitive dependencies to patched versions where vulnerabilities were reported, and
+  clean up the Yarn resolutions.
+- Replace the npm `preversion` and `version` hooks, which Yarn Berry does not run, with the
+  `yarn release:prepare`, `release:check` and `release:publish` scripts. See "Releasing
+  a Version" in `CONTRIBUTING.md`.
+- Add `AGENTS.md`, `CONTEXT.md`, `DESIGN.md` and `docs/agents/` with guidance for AI coding agents.
+- Add a unit test setup for modules that import shader files.
 
 ## [0.12.0] - 2026-06-09
 
@@ -684,7 +723,8 @@ in [0.7.7+hotfix] and later releases.
 - Update dependencies to the latest supported versions.
 - Move the project to GitHub.
 
-[Unreleased]: https://github.com/epam/miew/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/epam/miew/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/epam/miew/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/epam/miew/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/epam/miew/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/epam/miew/compare/v0.9.0...v0.11.0

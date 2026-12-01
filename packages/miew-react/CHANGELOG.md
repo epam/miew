@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-30
+
+### Fixed
+
+- Stop minifying the package build. Minification misplaced a `/*#__PURE__*/` annotation before a `return` statement,
+  which made Rollup and Vite print a warning in every application that used the package.
+
+### Internal
+
+- Update third-party dependencies, including Babel 8, ESLint 10, React 19.3 and webpack 5.113.
+
+## [0.12.1] - 2026-11-02
+
+### Fixed
+
+- Replace workspace protocol with semver range for `miew` dependency to allow installation outside the monorepo ([#708](https://github.com/epam/miew/issues/708)).
+
 ## [0.12.0] - 2026-06-09
 
 ### Added
@@ -32,6 +49,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   as a separate [miew-react](https://www.npmjs.com/package/miew-react) package on npm.
 
 [`miew-react`]: https://github.com/epam/miew/tree/main/packages/miew-react
-[Unreleased]: https://github.com/epam/miew/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/epam/miew/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/epam/miew/compare/v0.12.1...v0.13.0
+[0.12.1]: https://github.com/epam/miew/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/epam/miew/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/epam/miew/compare/v0.9.0...v0.11.0

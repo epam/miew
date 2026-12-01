@@ -1,5 +1,5 @@
-/*! Miew - 3D Molecular Viewer v0.12.0 Copyright (c) 2015-2026 EPAM Systems, Inc. */
-import { default as __WEBPACK_EXTERNAL_MODULE_lodash_default__ } from "lodash";
+/*! Miew - 3D Molecular Viewer v0.13.0 Copyright (c) 2015-2026 EPAM Systems, Inc. */
+import * as __WEBPACK_EXTERNAL_MODULE_lodash__ from "lodash";
 import * as __WEBPACK_EXTERNAL_MODULE_three__ from "three";
 /******/ var __webpack_modules__ = ({
 
@@ -2926,7 +2926,7 @@ var parser = function () {
   return new Parser();
 }();
 module.exports = {
-  parser: parser
+  K: parser
 };
 
 /***/ },
@@ -3775,7 +3775,7 @@ var parser = function () {
   return new Parser();
 }();
 module.exports = {
-  parser: parser
+  K: parser
 };
 
 /***/ },
@@ -4831,17 +4831,17 @@ var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_
 /******/ });
 /************************************************************************/
 /******/ // The module cache
-/******/ var __webpack_module_cache__ = {};
+/******/ const __webpack_module_cache__ = {};
 /******/ 
 /******/ // The require function
 /******/ function __webpack_require__(moduleId) {
 /******/ 	// Check if module is in cache
-/******/ 	var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 	const cachedModule = __webpack_module_cache__[moduleId];
 /******/ 	if (cachedModule !== undefined) {
 /******/ 		return cachedModule.exports;
 /******/ 	}
 /******/ 	// Create a new module (and put it into the cache)
-/******/ 	var module = __webpack_module_cache__[moduleId] = {
+/******/ 	const module = __webpack_module_cache__[moduleId] = {
 /******/ 		// no module.id needed
 /******/ 		// no module.loaded needed
 /******/ 		exports: {}
@@ -4856,38 +4856,33 @@ var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_
 /******/ 
 /************************************************************************/
 /******/ /* webpack/runtime/compat get default export */
-/******/ (() => {
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = (module) => {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			() => (module['default']) :
-/******/ 			() => (module);
-/******/ 		__webpack_require__.d(getter, { a: getter });
-/******/ 		return getter;
-/******/ 	};
-/******/ })();
+/******/ // getDefaultExport function for compatibility with non-harmony modules
+/******/ __webpack_require__.n = (module) => {
+/******/ 	const getter = module && module.__esModule ?
+/******/ 		() => (module['default']) :
+/******/ 		() => (module);
+/******/ 	__webpack_require__.d(getter, { a: getter });
+/******/ 	return getter;
+/******/ };
 /******/ 
 /******/ /* webpack/runtime/define property getters */
-/******/ (() => {
-/******/ 	// define getter functions for harmony exports
-/******/ 	__webpack_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 			}
+/******/ // define getter/value functions for harmony exports
+/******/ __webpack_require__.d = (exports, definition) => {
+/******/ 	for(var key in definition) {
+/******/ 		if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 			Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 		}
-/******/ 	};
-/******/ })();
+/******/ 	}
+/******/ };
 /******/ 
 /******/ /* webpack/runtime/hasOwnProperty shorthand */
-/******/ (() => {
-/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ })();
+/******/ __webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
 /******/ 
 /************************************************************************/
 
-;// external {"module":"lodash","commonjs":"lodash","commonjs2":"lodash","amd":"lodash","root":"_"}
-
+;// external {"module":["lodash","default"],"commonjs":"lodash","commonjs2":"lodash","amd":"lodash","root":"_"}
+const external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_namespaceObject = __WEBPACK_EXTERNAL_MODULE_lodash__["default"];
+var external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default = /*#__PURE__*/__webpack_require__.n(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_namespaceObject);
 ;// external {"module":"three","commonjs":"three","commonjs2":"three","amd":"three","root":"THREE"}
 const external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject = __WEBPACK_EXTERNAL_MODULE_three__;
 ;// ../../node_modules/spin.js/spin.js
@@ -5190,7 +5185,7 @@ EventDispatcher.prototype.addEventListener = function (type, callback, context) 
   function _checkPar(par) {
     return par[0] === params[0] && par[1] === params[1];
   }
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.find(handlers, _checkPar) === undefined) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().find(handlers, _checkPar) === undefined) {
     handlers.push(params);
   }
 };
@@ -5207,10 +5202,10 @@ EventDispatcher.prototype.addEventListener = function (type, callback, context) 
  */
 EventDispatcher.prototype.removeEventListener = function (type, callback, context) {
   const self = this;
-  __WEBPACK_EXTERNAL_MODULE_lodash_default__.forEach(self._handlers, (handler, ev) => {
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.remove(handler, values => isUndefOrEqual(type, ev) && isUndefOrEqual(callback, values[0]) && isUndefOrEqual(context, values[1] || self));
+  external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().forEach(self._handlers, (handler, ev) => {
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().remove(handler, values => isUndefOrEqual(type, ev) && isUndefOrEqual(callback, values[0]) && isUndefOrEqual(context, values[1] || self));
   });
-  this._handlers = __WEBPACK_EXTERNAL_MODULE_lodash_default__.omitBy(self._handlers, handler => handler.length === 0);
+  this._handlers = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().omitBy(self._handlers, handler => handler.length === 0);
 };
 
 /**
@@ -5220,7 +5215,7 @@ EventDispatcher.prototype.removeEventListener = function (type, callback, contex
  */
 EventDispatcher.prototype.dispatchEvent = function (event) {
   const self = this;
-  __WEBPACK_EXTERNAL_MODULE_lodash_default__.forEach(this._handlers[event.type], callback => {
+  external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().forEach(this._handlers[event.type], callback => {
     const context = callback[1] || self;
     callback[0].apply(context, [event]);
   });
@@ -5269,7 +5264,7 @@ Logger.prototype.instantiate = function () {
   return new Logger();
 };
 function verify(number) {
-  if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(number)) {
+  if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(number)) {
     throw new Error('Wrong log level specified!');
   }
   return number;
@@ -5281,7 +5276,7 @@ function verify(number) {
  */
 Object.defineProperty(Logger.prototype, 'level', {
   get() {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.findKey(priorities, value => value === this._priority);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().findKey(priorities, value => value === this._priority);
   },
   set(level) {
     this._priority = verify(priorities[level]);
@@ -5357,7 +5352,7 @@ Logger.prototype._message = function (priority, message) {
   if (priority < this._priority) {
     return;
   }
-  const level = __WEBPACK_EXTERNAL_MODULE_lodash_default__.findKey(priorities, value => value === priority);
+  const level = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().findKey(priorities, value => value === priority);
   message = String(message);
   if (this.console) {
     const output = `miew:${level}: ${message}`;
@@ -5526,11 +5521,11 @@ function utils_createElement(tag, attrs, content) {
  * @returns {function} Original class.
  */
 function deriveClass(cls, base, members, statics) {
-  cls.prototype = __WEBPACK_EXTERNAL_MODULE_lodash_default__.assign(Object.create(base.prototype), {
+  cls.prototype = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().assign(Object.create(base.prototype), {
     constructor: cls
   }, members);
   if (statics) {
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.assign(cls, statics);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().assign(cls, statics);
   }
   return cls;
 }
@@ -5609,9 +5604,9 @@ function DebugTracer(namespace) {
 DebugTracer.spaces = '                                                                                          ';
 class OutOfMemoryError extends Error {
   constructor(message) {
-    super();
+    super(message);
     this.name = 'OutOfMemoryError';
-    this.message = message;
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 function allocateTyped(TypedArrayName, size) {
@@ -5674,7 +5669,7 @@ function compareOptionsWithDefaults(opts, defOpts) {
   return '';
 }
 function isAlmostPlainObject(o) {
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isPlainObject(o)) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isPlainObject(o)) {
     return true;
   }
   const proto = o && Object.getPrototypeOf(o);
@@ -5690,14 +5685,14 @@ function isAlmostPlainObject(o) {
  */
 function objectsDiff(src, dst) {
   const diff = {};
-  __WEBPACK_EXTERNAL_MODULE_lodash_default__.forIn(src, (srcValue, key) => {
+  external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().forIn(src, (srcValue, key) => {
     const dstValue = dst[key];
     if (isAlmostPlainObject(srcValue) && isAlmostPlainObject(dstValue)) {
       const deepDiff = objectsDiff(srcValue, dstValue);
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(deepDiff)) {
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(deepDiff)) {
         diff[key] = deepDiff;
       }
-    } else if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEqual(srcValue, dstValue)) {
+    } else if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEqual(srcValue, dstValue)) {
       diff[key] = srcValue;
     }
   });
@@ -5705,7 +5700,7 @@ function objectsDiff(src, dst) {
 }
 function forInRecursive(object, callback) {
   function iterateThrough(obj, prefix) {
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.forIn(obj, (value, key) => {
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().forIn(obj, (value, key) => {
       const newPref = prefix + (prefix.length > 0 ? '.' : '');
       if (value instanceof Object) {
         iterateThrough(value, newPref + key);
@@ -5717,13 +5712,13 @@ function forInRecursive(object, callback) {
   iterateThrough(object, '');
 }
 function enquoteString(value) {
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(value)) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(value)) {
     return `"${value.replace(/"/g, '\\"')}"`;
   }
   return value;
 }
 function unquoteString(value) {
-  if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(value)) {
+  if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(value)) {
     return value;
   }
   if (value[0] === '"' && value[value.length - 1] === '"') {
@@ -5839,7 +5834,8 @@ function correctSelectorIdentifier(value) {
  * @returns{TypedArray} resulting concatenated array
  */
 function concatTypedArraysUnsafe(first, second) {
-  const result = new first.constructor(first.length + second.length);
+  const TypedArray = first.constructor;
+  const result = new TypedArray(first.length + second.length);
   result.set(first);
   result.set(second, first.length);
   return result;
@@ -5857,7 +5853,8 @@ function mergeTypedArraysUnsafe(array) {
   // count the size
   const size = array.reduce((acc, cur) => acc + cur.length, 0);
   // create combined array
-  const result = new array[0].constructor(size);
+  const TypedArray = array[0].constructor;
+  const result = new TypedArray(size);
   for (let i = 0, start = 0; i < array.length; i++) {
     const count = array[i].length;
     result.set(array[i], start);
@@ -6611,6 +6608,12 @@ const settings_defaults = {
      */
   plugins: {},
   /**
+   * Display crystallographic unit cell bounding box wireframe.
+   * @type {boolean}
+   * @instance
+   */
+  unitCell: false,
+  /**
    * @type {boolean}
    * @instance
    */
@@ -6707,11 +6710,18 @@ const settings_defaults = {
    */
   autoRotationAxisFixed: true,
   /**
-   * Enable zooming with mouse wheel or pinch gesture.
-   * @type {boolean}
+   * Enable zooming with mouse wheel, mouse drag, or touch pinch gesture.
+   * @type {object}
+   * @property {boolean} wheel - Enable mouse wheel zoom.
+   * @property {boolean} drag - Enable secondary mouse drag zoom.
+   * @property {boolean} touch - Enable multi-touch pinch zoom.
    * @instance
    */
-  zooming: true,
+  zooming: {
+    wheel: true,
+    drag: true,
+    touch: true
+  },
   /**
    * Enable picking atoms & residues with left mouse button or touch.
    * @type {boolean}
@@ -6736,6 +6746,23 @@ const settings_defaults = {
    * @instance
    */
   aromatic: false,
+  /**
+   * Control auto-bonding behavior when building a complex.
+   *
+   * - "default":  keep the per-format behavior (some formats reconstruct bonds, some don't),
+   * - "disable":  never reconstruct bonds, regardless of format,
+   * - "force":    always reconstruct bonds, regardless of format,
+   * - "nohetatm": reconstruct bonds per the format's default behavior, but exclude HETATM
+   *               atoms from auto-bonding. Only has an effect for formats with a genuine
+   *               per-atom HETATM distinction (PDB, CIF, MMTF); other formats behave as
+   *               with "default".
+   *
+   * Can be overridden per {@link Miew#load} call via `opts.autoBonding`.
+   *
+   * @type {string}
+   * @instance
+   */
+  autoBonding: 'default',
   /**
    * Load only one biological unit from all those described in PDB file.
    * @type {boolean}
@@ -6793,32 +6820,50 @@ function Settings() {
 utils.deriveClass(Settings, utils_EventDispatcher, {
   defaults: settings_defaults,
   set(path, value) {
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(path)) {
-      const oldValue = __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(this.now, path);
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(path)) {
+      if (path === 'zooming') {
+        this.set({
+          zooming: value
+        });
+        return;
+      }
+      const oldValue = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(this.now, path);
       if (oldValue !== value) {
-        __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(this.now, path, value);
+        external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(this.now, path, value);
         this._notifyChange(path, value);
       }
     } else {
-      const diff = utils.objectsDiff(path, this.now);
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
-        __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(this.now, diff);
+      let src = path;
+      if (src && src.zooming !== undefined && !external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isPlainObject(src.zooming)) {
+        const boolVal = Boolean(src.zooming);
+        src = {
+          ...src,
+          zooming: {
+            wheel: boolVal,
+            drag: boolVal,
+            touch: boolVal
+          }
+        };
+      }
+      const diff = utils.objectsDiff(src, this.now);
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
+        external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(this.now, diff);
         this._notifyChanges(diff);
       }
     }
   },
   get(path, defaultValue) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(this.now, path, defaultValue);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(this.now, path, defaultValue);
   },
   reset() {
     const diff = utils.objectsDiff(settings_defaults, this.now);
-    this.now = __WEBPACK_EXTERNAL_MODULE_lodash_default__.cloneDeep(settings_defaults);
+    this.now = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().cloneDeep(settings_defaults);
     this.old = null;
     this._notifyChanges(diff);
     this._changed = {};
   },
   checkpoint() {
-    this.old = __WEBPACK_EXTERNAL_MODULE_lodash_default__.cloneDeep(this.now);
+    this.old = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().cloneDeep(this.now);
     this._changed = {};
   },
   _notifyChange(path, value) {
@@ -6841,7 +6886,7 @@ utils.deriveClass(Settings, utils_EventDispatcher, {
       old,
       now
     } = this;
-    const keys = __WEBPACK_EXTERNAL_MODULE_lodash_default__.filter(Object.keys(this._changed), key => __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(old, key) !== __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(now, key));
+    const keys = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().filter(Object.keys(this._changed), key => external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(old, key) !== external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(now, key));
     return keys;
   },
   applyDiffs(diffs) {
@@ -6861,8 +6906,8 @@ utils.deriveClass(Settings, utils_EventDispatcher, {
     return diffs;
   },
   setPluginOpts(plugin, opts) {
-    settings_defaults.plugins[plugin] = __WEBPACK_EXTERNAL_MODULE_lodash_default__.cloneDeep(opts);
-    this.now.plugins[plugin] = __WEBPACK_EXTERNAL_MODULE_lodash_default__.cloneDeep(opts);
+    settings_defaults.plugins[plugin] = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().cloneDeep(opts);
+    this.now.plugins[plugin] = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().cloneDeep(opts);
   }
 });
 /* harmony default export */ const settings = (new Settings());
@@ -6873,7 +6918,7 @@ utils.deriveClass(Settings, utils_EventDispatcher, {
 
 let repIndex = 0;
 function asBoolean(value) {
-  return !(!value || value === '0' || __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(value) && value.toLowerCase() === 'false');
+  return !(!value || value === '0' || external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(value) && value.toLowerCase() === 'false');
 }
 const adapters = {
   string: String,
@@ -6986,9 +7031,9 @@ function extractArgs(input, defaultsDict, params) {
           const pair = arg.split(cL2Ass, 2);
           const key = decodeURIComponent(pair[0]);
           const value = decodeURIComponent(pair[1]);
-          const adapter = adapters[typeof __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(defaults, key)];
+          const adapter = adapters[typeof external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(defaults, key)];
           if (adapter) {
-            __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(opts, key, adapter(value));
+            external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(opts, key, adapter(value));
           } else {
             logger.warn(`Unknown argument "${key}" for option "${input}"`);
           }
@@ -7081,20 +7126,24 @@ function _fromArray(entries) {
     let /** function|string? */action = actions[key];
 
     // unwind shortcuts and aliases
-    while (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(action)) {
+    while (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(action)) {
       key = action;
       action = actions[key];
     }
 
     // either set a property or use specialized parser
     if (!action) {
-      const adapter = adapters[typeof __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(settings.defaults, key)];
+      let adapter = adapters[typeof external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(settings.defaults, key)];
+      if (key === 'zooming') {
+        // for backward compatibility
+        adapter = adapters.boolean;
+      }
       if (adapter) {
-        __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(opts, `settings.${key}`, adapter(value));
+        external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(opts, `settings.${key}`, adapter(value));
       } else {
         logger.warn(`Unknown option "${key}"`);
       }
-    } else if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isFunction(action)) {
+    } else if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isFunction(action)) {
       const result = action(value, opts);
       if (result !== undefined) {
         opts[key] = result;
@@ -7118,7 +7167,7 @@ function _processOptsForURL(opts) {
   return str.join(cLSep);
 }
 function _processArgsForURL(args) {
-  if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(args)) {
+  if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(args)) {
     return args;
   }
   if (args.length < 2) {
@@ -7131,7 +7180,7 @@ function _processObjForURL(objOpts) {
     return undefined;
   }
   let res = objOpts.type;
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(objOpts.params) && objOpts.params.length > 0) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(objOpts.params) && objOpts.params.length > 0) {
     res += `,${objOpts.params.join(',')}`;
   }
   if (objOpts.opts) {
@@ -7152,7 +7201,7 @@ function toURL(opts) {
       return;
     }
     for (let i = 0, n = repList.length; i < n; ++i) {
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(repList[i])) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(repList[i])) {
         continue;
       }
       checkAndAdd('r', i);
@@ -7205,7 +7254,7 @@ function _processOptsForScript(opts) {
   return str.join(' ');
 }
 function _processArgsForScript(args) {
-  if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(args)) {
+  if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(args)) {
     return args;
   }
   if (args.length < 2) {
@@ -7218,7 +7267,7 @@ function _processObjForScript(objOpts) {
     return undefined;
   }
   let res = objOpts.type;
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(objOpts.params) && objOpts.params.length > 0) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(objOpts.params) && objOpts.params.length > 0) {
     res += ` ${objOpts.params.map(utils.enquoteString).join(' ')}`;
   }
   if (objOpts.opts) {
@@ -7234,7 +7283,7 @@ function _processRepsForScript(rep, index) {
       repString[strIdx++] = prefix + value;
     }
   }
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(rep)) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(rep)) {
     return null;
   }
   localAdd('', index);
@@ -8734,7 +8783,7 @@ class ValueList extends List {
     return this;
   }
 }
-
+;
 ;// ./src/chem/selectors/selectorsBase.js
 
 
@@ -8996,15 +9045,15 @@ selectors.keyword = function (key) {
 selectors.parse = function (str) {
   const res = {};
   try {
-    res.selector = SelectionParser.parser.parse(str);
+    res.selector = SelectionParser/* parser */.K.parse(str);
   } catch (e) {
     res.selector = NULL_SELECTOR;
     res.error = e.message;
   }
   return res;
 };
-SelectionParser.parser.yy = selectors;
-SelectionParser.parser.yy.parseError = SelectionParser.parser.parseError; // workaround for incorrect JISON parser generator for AMD module
+SelectionParser/* parser */.K.yy = selectors;
+SelectionParser/* parser */.K.yy.parseError = SelectionParser/* parser */.K.parseError; // workaround for incorrect JISON parser generator for AMD module
 
 /* harmony default export */ const chem_selectors = (selectors);
 ;// ./src/chem/BiologicalUnit.js
@@ -9393,27 +9442,34 @@ function _getBondingRadius(atom) {
   }
   throw new Error('_getBondingRadius: Logic error.');
 }
-function _isAtomEligible(atom) {
-  // build for all non-hetatm and for hetatm without bonds
-  return !atom.isHet() || atom.bonds && atom.bonds.length === 0;
-}
 
 /**
  * Bond between atoms.
  *
  * @param {Complex} complex molecular complex
+ * @param {object} [opts] - Options.
+ * @param {boolean} [opts.excludeHetatm] - Exclude HETATM atoms from auto-bonding entirely,
+ *   instead of only skipping hetatm atoms that already have bonds.
 
  * @exports AutoBond
  * @constructor
  */
 class AutoBond {
-  constructor(complex) {
+  constructor(complex, opts) {
     this._complex = complex;
     this._maxRad = 1.8;
     const bBox = this._complex.getDefaultBoundaries().boundingBox;
     this._vBoxMin = bBox.min.clone();
     this._vBoxMax = bBox.max.clone();
+    this._excludeHetatm = !!(opts && opts.excludeHetatm);
     this._pairCollection = null;
+  }
+  _isAtomEligible(atom) {
+    if (this._excludeHetatm) {
+      return !atom.isHet();
+    }
+    // build for all non-hetatm and for hetatm without bonds
+    return !atom.isHet() || atom.bonds && atom.bonds.length === 0;
   }
 
   /**
@@ -9454,6 +9510,9 @@ class AutoBond {
     let locationA;
     let atomA;
     const processAtom = function (atomB) {
+      if (self._excludeHetatm && atomB.isHet()) {
+        return;
+      }
       if (isHydrogenA && atomB.isHydrogen()) {
         return;
       }
@@ -9463,7 +9522,7 @@ class AutoBond {
       }
       const dist2 = posA.distanceToSquared(atomB.position);
       const rB = atomB.element.radiusBonding;
-      const maxAcceptable = cBondRadInJMOL ? rA + rB + cBondTolerance : cVMDTolerance * (rA + rB);
+      const maxAcceptable =  true ? rA + rB + cBondTolerance : 0;
       if (dist2 > maxAcceptable * maxAcceptable) {
         return;
       }
@@ -9474,7 +9533,7 @@ class AutoBond {
     };
     for (let i = 0; i < atomsNum; ++i) {
       atomA = atoms[i];
-      if (!_isAtomEligible(atomA)) {
+      if (!this._isAtomEligible(atomA)) {
         continue;
       }
       rA = atomA.element.radiusBonding;
@@ -9509,13 +9568,11 @@ class AutoBond {
     atomB.bonds.push(newBond);
   }
   build() {
-    if (cProfileBondBuilder) {
-      console.time('Bonds Builder');
-    }
+    if (false) // removed by dead control flow
+{}
     this._buildInner();
-    if (cProfileBondBuilder) {
-      console.timeEnd('Bonds Builder');
-    }
+    if (false) // removed by dead control flow
+{}
   }
   _buildInner() {
     const atoms = this._complex._atoms;
@@ -10872,6 +10929,7 @@ class Complex {
     this._maskNeedsUpdate = false;
     this.metadata = {};
     this.symmetry = [];
+    this.unitCell = null;
     this.units = [new chem_BiologicalUnit(this)];
     this._currentUnit = 0; // default biological unit is the asymmetric unit
   }
@@ -11218,6 +11276,7 @@ class Complex {
    * Finalizes complex's inner data(i.e. after parsing).
    * @param {objects} opts - Build bonds automatically.
    * @param {boolean} opts.needAutoBonding     - Build bonds automatically.
+   * @param {boolean} [opts.excludeHetatmFromAutoBonding] - Exclude HETATM atoms from auto-bonding.
    * @param {boolean} opts.detectAromaticLoops - Find/mark aromatic loops.
    * @param {boolean} opts.enableEditing       - Restructure Complex to enable per-component editing.
    * @param {Array<Atom>} [opts.serialAtomMap] - Array of atoms ordered by their serials.
@@ -11286,7 +11345,9 @@ class Complex {
     if (opts.needAutoBonding) {
       // Ignore errors during autobonding
       try {
-        const autoConnector = new chem_AutoBond(this);
+        const autoConnector = new chem_AutoBond(this, {
+          excludeHetatm: opts.excludeHetatmFromAutoBonding
+        });
         autoConnector.build();
         autoConnector.destroy();
       } catch (e) {
@@ -11945,7 +12006,132 @@ class Molecule {
   }
 }
 /* harmony default export */ const chem_Molecule = (Molecule);
+;// ./src/chem/UnitCell.js
+
+const DEG_TO_RAD = Math.PI / 180.0;
+
+/**
+ * Crystallographic unit cell data model.
+ * Encapsulates cell lengths (a, b, c), angles (alpha, beta, gamma), and space group.
+ * Computes basis vectors and bounding box wireframe vertices in Cartesian coordinates.
+ */
+class UnitCell {
+  /**
+   * @param {THREE.Vector3} lengths - Cell dimensions a, b, c (in Ångströms).
+   * @param {THREE.Vector3} angles - Cell angles alpha, beta, gamma (in degrees).
+   * @param {string} [spaceGroup=''] - Space group name.
+   */
+  constructor(lengths, angles, spaceGroup = '') {
+    this.a = lengths.x;
+    this.b = lengths.y;
+    this.c = lengths.z;
+    this.alpha = angles.x;
+    this.beta = angles.y;
+    this.gamma = angles.z;
+    this.spaceGroup = spaceGroup || '';
+  }
+
+  /**
+   * Validates raw parsed cell parameters and creates a UnitCell if valid.
+   * Returns null if any cell length is non-finite or <= 0; defaults non-finite angles to 90°.
+   *
+   * @param {object} params
+   * @param {number} params.a - Cell length a (in Ångströms).
+   * @param {number} params.b - Cell length b (in Ångströms).
+   * @param {number} params.c - Cell length c (in Ångströms).
+   * @param {number} [params.alpha=90] - Cell angle alpha (in degrees).
+   * @param {number} [params.beta=90] - Cell angle beta (in degrees).
+   * @param {number} [params.gamma=90] - Cell angle gamma (in degrees).
+   * @param {string} [params.spaceGroup=''] - Space group name.
+   * @returns {UnitCell|null}
+   */
+  static create({
+    a,
+    b,
+    c,
+    alpha,
+    beta,
+    gamma,
+    spaceGroup = ''
+  }) {
+    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) || a <= 0 || b <= 0 || c <= 0) {
+      return null;
+    }
+    return new UnitCell(new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(a, b, c), new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(Number.isFinite(alpha) ? alpha : 90, Number.isFinite(beta) ? beta : 90, Number.isFinite(gamma) ? gamma : 90), spaceGroup);
+  }
+
+  /**
+   * Computes Cartesian basis vectors for the unit cell.
+   * Uses standard crystallographic orthogonalization:
+   *   - vector a along Cartesian X axis
+   *   - vector b in XY plane
+   *   - vector c completes right-handed system (Z > 0)
+   *
+   * @returns {{a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3}} Basis vectors in Cartesian space.
+   */
+  getBasisVectors() {
+    const {
+      a,
+      b,
+      c,
+      alpha,
+      beta,
+      gamma
+    } = this;
+    const alphaRad = alpha * DEG_TO_RAD;
+    const betaRad = beta * DEG_TO_RAD;
+    const gammaRad = gamma * DEG_TO_RAD;
+    const cosAlpha = Math.cos(alphaRad);
+    const cosBeta = Math.cos(betaRad);
+    const cosGamma = Math.cos(gammaRad);
+    const sinGamma = Math.sin(gammaRad);
+    const ax = a;
+    const ay = 0;
+    const az = 0;
+    const bx = b * cosGamma;
+    const by = b * sinGamma;
+    const bz = 0;
+    const cx = c * cosBeta;
+    const cy = sinGamma !== 0 ? c * (cosAlpha - cosBeta * cosGamma) / sinGamma : 0;
+    const czTerm = 1.0 - cosBeta * cosBeta - (sinGamma !== 0 ? ((cosAlpha - cosBeta * cosGamma) / sinGamma) ** 2 : 0);
+    const cz = c * Math.sqrt(Math.max(0.0, czTerm));
+    return {
+      a: new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(ax, ay, az),
+      b: new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(bx, by, bz),
+      c: new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(cx, cy, cz)
+    };
+  }
+
+  /**
+   * Computes the 24 vertices (12 line segments) for the unit cell wireframe.
+   * The first three line segments (vertices 0..5) correspond to origin axes +a, +b, and +c.
+   *
+   * @returns {THREE.Vector3[]} Array of 24 THREE.Vector3 line endpoints.
+   */
+  getLineSegments() {
+    const {
+      a: aVec,
+      b: bVec,
+      c: cVec
+    } = this.getBasisVectors();
+    const v0 = new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Vector3(0, 0, 0);
+    const vA = aVec.clone();
+    const vB = bVec.clone();
+    const vAB = aVec.clone().add(bVec);
+    const vC = cVec.clone();
+    const vAC = aVec.clone().add(cVec);
+    const vBC = bVec.clone().add(cVec);
+    const vABC = aVec.clone().add(bVec).add(cVec);
+    return [
+    // 3 Origin axes (+a, +b, +c)
+    v0.clone(), vA.clone(), v0.clone(), vB.clone(), v0.clone(), vC.clone(),
+    // Remaining 9 edges
+    vA.clone(), vAB.clone(), vB.clone(), vAB.clone(), vA.clone(), vAC.clone(), vC.clone(), vAC.clone(), vB.clone(), vBC.clone(), vC.clone(), vBC.clone(), vAB.clone(), vABC.clone(), vAC.clone(), vABC.clone(), vBC.clone(), vABC.clone()];
+  }
+}
+/* harmony default export */ const chem_UnitCell = (UnitCell);
 ;// ./src/chem.js
+
 
 
 
@@ -11978,7 +12164,8 @@ class Molecule {
   Volume: chem_Volume,
   VoxelWorld: chem_VoxelWorld,
   selectors: chem_selectors,
-  Molecule: chem_Molecule
+  Molecule: chem_Molecule,
+  UnitCell: chem_UnitCell
 });
 ;// ./src/gfx/CSS2DObject.js
 /**
@@ -12894,7 +13081,7 @@ class InstancedSpheresGeometry extends geometries_SphereCollisionGeo(external_mo
     this._offsets = utils.allocateTyped(Float32Array, spheresCount * OFFSET_SIZE);
     this._colors = utils.allocateTyped(Float32Array, spheresCount * COLOR_SIZE);
     const alpha = this._alpha = utils.allocateTyped(Float32Array, spheresCount);
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(alpha, 1.0);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(alpha, 1.0);
     this.setAttribute('offset', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(this._offsets, OFFSET_SIZE, false, 1));
     this.setAttribute('color', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(this._colors, COLOR_SIZE, false, 1));
     this.setAttribute('alphaColor', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(alpha, 1, false, 1));
@@ -12953,7 +13140,7 @@ class ChunkedObjectsGeometry extends external_module_three_commonjs_three_common
     const chunkSize = this._chunkSize;
     for (let i = 0, n = chunkIndices.length; i < n; ++i) {
       const left = chunkIndices[i] * chunkSize;
-      __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(alphaArr, value, left, left + chunkSize);
+      external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(alphaArr, value, left, left + chunkSize);
     }
     this.getAttribute('alphaColor').needsUpdate = true;
   }
@@ -13008,7 +13195,7 @@ class ChunkedObjectsGeometry extends external_module_three_commonjs_three_common
     this._normals = utils.allocateTyped(Float32Array, pointsCount * VEC_SIZE);
     this._colors = utils.allocateTyped(Float32Array, pointsCount * VEC_SIZE);
     const alpha = this._alpha = utils.allocateTyped(Float32Array, pointsCount);
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(alpha, 1.0);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(alpha, 1.0);
     for (let i = 0; i < chunksCount; ++i) {
       const offset = i * chunkIndexSize;
       const posOffset = i * chunkSize;
@@ -13407,7 +13594,7 @@ class Instanced2CCylindersGeometry extends external_module_three_commonjs_three_
     this._color1 = utils.allocateTyped(Float32Array, instanceCount * Instanced2CCylindersGeometry_COLOR_SIZE);
     this._color2 = utils.allocateTyped(Float32Array, instanceCount * Instanced2CCylindersGeometry_COLOR_SIZE);
     const alpha = this._alpha = utils.allocateTyped(Float32Array, instanceCount);
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(alpha, 1.0);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(alpha, 1.0);
     this.setAttribute('matVector1', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(this._matVector1, Instanced2CCylindersGeometry_OFFSET_SIZE, false, 1));
     this.setAttribute('matVector2', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(this._matVector2, Instanced2CCylindersGeometry_OFFSET_SIZE, false, 1));
     this.setAttribute('matVector3', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.InstancedBufferAttribute(this._matVector3, Instanced2CCylindersGeometry_OFFSET_SIZE, false, 1));
@@ -13683,7 +13870,7 @@ class ThickLinesGeometry extends external_module_three_commonjs_three_commonjs2_
   setOpacity(startSegIdx, endSegIdx, value) {
     const start = startSegIdx * VERTEX_PER_SEGMENT;
     const end = endSegIdx * VERTEX_PER_SEGMENT;
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(this.alpha, value, end, start);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(this.alpha, value, end, start);
     this.getAttribute('alphaColor').needsUpdate = true;
   }
   getSubsetSegments(startSegmentIdx, segmentsCount) {
@@ -13724,7 +13911,7 @@ class ThickLinesGeometry extends external_module_three_commonjs_three_commonjs2_
     this._colors = utils.allocateTyped(Float32Array, pointsCount * COL_SIZE);
     this._directions = utils.allocateTyped(Float32Array, pointsCount * DIR_SIZE);
     const alpha = this._alpha = utils.allocateTyped(Float32Array, pointsCount);
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.fill(alpha, 1.0);
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fill(alpha, 1.0);
     const index = this._index;
     let indexOffset = 0;
     let pointOffset = 0;
@@ -17289,7 +17476,7 @@ class TextMesh extends external_module_three_commonjs_three_commonjs2_three_amd_
       }
       const item = utils.shallowCloneNode(srcItem);
       const label = new gfx_CSS2DObject(item);
-      label.userData = __WEBPACK_EXTERNAL_MODULE_lodash_default__.clone(userData);
+      label.userData = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().clone(userData);
       const el = label.getElement();
       el.style.visibility = 'visible';
       label.source = srcItem;
@@ -19286,7 +19473,7 @@ class Mode {
      * Mode options inherited (prototyped) from defaults.
      * @type {object}
      */
-    this.opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(utils.deriveDeep(this.settings.now.modes[this.id], true), opts);
+    this.opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(utils.deriveDeep(this.settings.now.modes[this.id], true), opts);
   }
 
   /**
@@ -19297,7 +19484,7 @@ class Mode {
    */
   identify() {
     const diff = utils.objectsDiff(this.opts, this.settings.now.modes[this.id]);
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
       return [this.id, diff];
     }
     return this.id;
@@ -19311,7 +19498,7 @@ class Mode {
     for (let i = 0; i < groupCount; ++i) {
       let currGroup = groupList[i];
       let renderParams = {};
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(currGroup)) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(currGroup)) {
         renderParams = currGroup[1].call(this);
         [currGroup] = currGroup;
       }
@@ -19710,7 +19897,7 @@ class TextMode extends modes_Mode {
     return this.opts.template;
   }
   getLabelOpts() {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(this.opts, {
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(this.opts, {
       colors: true,
       adjustColor: true,
       transparent: true
@@ -19802,7 +19989,7 @@ class Palette {
     return color === undefined && !asIs ? this.defaultNamedColor : color;
   }
 }
-__WEBPACK_EXTERNAL_MODULE_lodash_default__.assign(Palette.prototype, {
+external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().assign(Palette.prototype, {
   colors: [0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF, 0x808080],
   minRangeColor: 0x000000,
   midRangeColor: 0x7F7F7F,
@@ -20307,7 +20494,7 @@ class Colorer {
      * Colorer options inherited (prototyped) from defaults.
      * @type {object}
      */
-    this.opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(utils.deriveDeep(settings.now.colorers[this.id], true), opts);
+    this.opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(utils.deriveDeep(settings.now.colorers[this.id], true), opts);
     /**
      * Palette in use.
      * @type {Palette}
@@ -20323,7 +20510,7 @@ class Colorer {
    */
   identify() {
     const diff = utils.objectsDiff(this.opts, settings.now.colorers[this.id]);
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
       return [this.id, diff];
     }
     return this.id;
@@ -20910,7 +21097,8 @@ function _gatherObjects(root, meshTypes) {
 function createDerivativeMesh(mesh, values, layer) {
   const material = mesh.material.createInstance();
   material.setValues(values);
-  const newMesh = new mesh.constructor(mesh.geometry, material);
+  const Mesh = mesh.constructor;
+  const newMesh = new Mesh(mesh.geometry, material);
   newMesh.material.needsUpdate = true;
   newMesh.applyMatrix4(mesh.matrix);
   newMesh.layers.set(layer);
@@ -20934,8 +21122,9 @@ function applyTransformsToMeshes(root, mtc) {
   const meshTypes = [external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Mesh, external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.LineSegments, external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Line];
   traverseMeshes(root, meshTypes, mesh => {
     mesh.applyMatrix4(mtc[0]);
+    const Mesh = mesh.constructor;
     for (let j = 1; j < mtcCount; ++j) {
-      const newMesh = new mesh.constructor(mesh.geometry, mesh.material);
+      const newMesh = new Mesh(mesh.geometry, mesh.material);
       mesh.parent.add(newMesh);
       newMesh.applyMatrix4(mtc[j]);
     }
@@ -21229,7 +21418,7 @@ class Representation {
     // modify mode
     if (repSettings.mode) {
       const newMode = repSettings.mode;
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEqual(this.mode.identify(), newMode)) {
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEqual(this.mode.identify(), newMode)) {
         diff.mode = newMode;
         this.setMode(mode);
       }
@@ -21238,7 +21427,7 @@ class Representation {
     // modify colorer
     if (repSettings.colorer) {
       const newColorer = repSettings.colorer;
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEqual(this.colorer.identify(), newColorer)) {
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEqual(this.colorer.identify(), newColorer)) {
         diff.colorer = newColorer;
         this.colorer = color;
       }
@@ -21247,7 +21436,7 @@ class Representation {
     // modify material
     if (repSettings.material) {
       const newMaterial = repSettings.material;
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEqual(this.materialPreset.id, newMaterial)) {
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEqual(this.materialPreset.id, newMaterial)) {
         diff.material = newMaterial;
         this.setMaterialPreset(gfx_materials.get(repSettings.material));
       }
@@ -21585,7 +21774,83 @@ class ComplexFragmentEditor extends ComplexEditor {
   ComponentEditor: ComplexComponentEditor,
   FragmentEditor: ComplexFragmentEditor
 });
+;// ./src/gfx/UnitCellObject.js
+
+
+/**
+ * Renders the crystallographic unit cell wireframe.
+ * Origin axes (+a, +b, +c) are colored Red, Green, and Blue.
+ * Remaining 9 bounding edges are styled with neutral gray.
+ */
+class UnitCellObject {
+  /**
+   * @param {import('../chem/UnitCell').default} unitCell - Crystallographic unit cell model.
+   */
+  constructor(unitCell) {
+    this._unitCell = unitCell;
+    this._geometry = null;
+    this._material = null;
+    this._lines = null;
+    this._build();
+  }
+  _build() {
+    const segments = this._unitCell.getLineSegments();
+    const n = segments.length;
+    const positions = new Float32Array(n * 3);
+    const colors = new Float32Array(n * 3);
+    const axisColors = [[1.0, 0.0, 0.0],
+    // +a axis (Red)
+    [0.0, 1.0, 0.0],
+    // +b axis (Green)
+    [0.0, 0.0, 1.0] // +c axis (Blue)
+    ];
+    const grayColor = [0.5, 0.5, 0.5]; // Neutral gray
+
+    for (let i = 0; i < n; i++) {
+      const v = segments[i];
+      const pIdx = i * 3;
+      positions[pIdx] = v.x;
+      positions[pIdx + 1] = v.y;
+      positions[pIdx + 2] = v.z;
+      const segIdx = Math.floor(i / 2);
+      const [cr, cg, cb] = segIdx < 3 ? axisColors[segIdx] : grayColor;
+      colors[pIdx] = cr;
+      colors[pIdx + 1] = cg;
+      colors[pIdx + 2] = cb;
+    }
+    const geometry = new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.BufferGeometry();
+    geometry.setAttribute('position', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.BufferAttribute(colors, 3));
+    const material = new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.LineBasicMaterial({
+      vertexColors: true
+    });
+    this._geometry = geometry;
+    this._material = material;
+    this._lines = new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.LineSegments(geometry, material);
+  }
+  getMesh() {
+    return this._lines;
+  }
+  setVisible(visible) {
+    if (this._lines) {
+      this._lines.visible = visible;
+    }
+  }
+  dispose() {
+    if (this._geometry) {
+      this._geometry.dispose();
+      this._geometry = null;
+    }
+    if (this._material) {
+      this._material.dispose();
+      this._material = null;
+    }
+    this._lines = null;
+  }
+}
+/* harmony default export */ const gfx_UnitCellObject = (UnitCellObject);
 ;// ./src/ComplexVisual.js
+
 
 
 
@@ -21626,13 +21891,29 @@ class ComplexVisual extends src_Visual {
     this._reprUsedBits = 0;
     this._selectionCount = 0;
     this._selectionGeometry = new external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject.Group();
+    this._unitCell = null;
+    if (this._complex && this._complex.unitCell) {
+      this._unitCell = new gfx_UnitCellObject(this._complex.unitCell);
+      this.add(this._unitCell.getMesh());
+      this.showUnitCell(settings.now.unitCell);
+    }
+  }
+  showUnitCell(needShow) {
+    if (this._unitCell) {
+      this._unitCell.setVisible(needShow);
+    }
   }
   getBoundaries() {
     return this._complex.getBoundaries();
   }
   release() {
+    if (this._unitCell) {
+      this.remove(this._unitCell.getMesh());
+      this._unitCell.dispose();
+      this._unitCell = null;
+    }
     if (this._selectionGeometry.parent) {
-      this._selectionGeometry.remove(this._selectionGeometry);
+      this._selectionGeometry.parent.remove(this._selectionGeometry);
     }
     src_Visual.prototype.release.call(this);
   }
@@ -21772,7 +22053,7 @@ class ComplexVisual extends src_Visual {
       const diff = target.change(rep, this._complex, lookupAndCreate(gfx_modes, rep.mode), lookupAndCreate(gfx_colorers, rep.colorer));
 
       // something was changed
-      if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
+      if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
         target.needsRebuild = true;
         for (const key in diff) {
           if (diff.hasOwnProperty(key)) {
@@ -21844,7 +22125,7 @@ class ComplexVisual extends src_Visual {
 
     // Fill in default values
     const def = settings.now.presets.default[0];
-    const desc = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge({
+    const desc = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge({
       selector: def.selector,
       mode: def.mode,
       colorer: def.colorer,
@@ -22150,9 +22431,16 @@ class ComplexVisual extends src_Visual {
    */
   rebuild() {
     const self = this;
+    const unitCellMesh = this._unitCell ? this._unitCell.getMesh() : null;
+    if (unitCellMesh) {
+      this.remove(unitCellMesh);
+    }
 
     // Destroy current geometry
     gfxutils.clearTree(this);
+    if (unitCellMesh) {
+      this.add(unitCellMesh);
+    }
     return new Promise(resolve => {
       // Nothing to do?
       const complex = self._complex;
@@ -23109,6 +23397,14 @@ class VolumeVisual extends src_Visual {
   }
 }
 /* harmony default export */ const src_VolumeVisual = (VolumeVisual);
+;// ./src/io/CancellationError.js
+class CancellationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'CancellationError';
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
 ;// ./src/io/loaders/LoaderList.js
 
 
@@ -23176,6 +23472,7 @@ class Loader extends utils_EventDispatcher {
 utils_makeContextDependent(Loader.prototype);
 ;// ./src/io/loaders/FileLoader.js
 
+
 class FileLoader extends Loader {
   constructor(source, options) {
     super(source, options);
@@ -23185,7 +23482,8 @@ class FileLoader extends Loader {
   load() {
     return new Promise((resolve, reject) => {
       if (this._abort) {
-        throw new Error('Loading aborted');
+        reject(new CancellationError('Loading aborted'));
+        return;
       }
       const blob = this._source;
       const reader = this._agent = new FileReader();
@@ -23196,7 +23494,7 @@ class FileLoader extends Loader {
         reject(reader.error);
       });
       reader.addEventListener('abort', () => {
-        reject(new Error('Loading aborted'));
+        reject(new CancellationError('Loading aborted'));
       });
       reader.addEventListener('progress', event => {
         this.dispatchEvent(event);
@@ -23220,6 +23518,7 @@ FileLoader.types = ['file', 'blob'];
 
 
 
+
 // we don't need to detect all kinds of URLs, just the evident ones
 const urlStartRegexp = /^(https?|ftp):\/\//i;
 class XHRLoader extends Loader {
@@ -23231,7 +23530,8 @@ class XHRLoader extends Loader {
   load() {
     return new Promise((resolve, reject) => {
       if (this._abort) {
-        throw new Error('Loading aborted');
+        reject(new CancellationError('Loading aborted'));
+        return;
       }
       const url = this._source;
       const request = this._agent = new XMLHttpRequest();
@@ -23246,7 +23546,7 @@ class XHRLoader extends Loader {
         reject(new Error('HTTP request failed'));
       });
       request.addEventListener('abort', () => {
-        reject(new Error('Loading aborted'));
+        reject(new CancellationError('Loading aborted'));
       });
       request.addEventListener('progress', event => {
         this.dispatchEvent(event);
@@ -23261,7 +23561,7 @@ class XHRLoader extends Loader {
     });
   }
   static canProbablyLoad(source) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(source) && urlStartRegexp.test(source);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(source) && urlStartRegexp.test(source);
   }
   static extractName(source) {
     if (source) {
@@ -23343,6 +23643,7 @@ class ParserList extends utils_EntityList {
 /* harmony default export */ const parsers_ParserList = (ParserList);
 ;// ./src/io/parsers/Parser.js
 
+
 class Parser {
   constructor(data, options) {
     this._data = data;
@@ -23357,7 +23658,7 @@ class Parser {
       setTimeout(() => {
         try {
           if (this._abort) {
-            return reject(new Error('Parsing aborted'));
+            return reject(new CancellationError('Parsing aborted'));
           }
           return resolve(this.parseSync());
         } catch (error) {
@@ -23371,6 +23672,44 @@ class Parser {
   getModel() {
     this.model._parseHeader(this._data);
     return this.model;
+  }
+
+  /**
+   * Resolve the effective `autoBonding` mode for this parse, taking into account
+   * (in order of precedence) a per-load override (`opts.autoBonding` passed to {@link Miew#load})
+   * and the global `autoBonding` setting.
+   * @returns {string} the effective mode ('default'|'disable'|'force'|'nohetatm').
+   */
+  _resolveAutoBondingMode() {
+    return this._options.autoBonding !== undefined ? this._options.autoBonding : this.settings.now.autoBonding;
+  }
+
+  /**
+   * Resolve whether auto-bonding should be performed for this parse, taking into account
+   * (in order of precedence) a per-load override (`opts.autoBonding` passed to {@link Miew#load}),
+   * the global `autoBonding` setting, and finally the format's own default behavior.
+   * @param {boolean} formatDefault - Whether this format reconstructs bonds by default.
+   * @returns {boolean} true if bonds should be automatically reconstructed.
+   */
+  resolveAutoBonding(formatDefault) {
+    const mode = this._resolveAutoBondingMode();
+    if (mode === 'force') {
+      return true;
+    }
+    if (mode === 'disable') {
+      return false;
+    }
+    return formatDefault;
+  }
+
+  /**
+   * Resolve whether HETATM atoms should be excluded from auto-bonding, taking into account
+   * (in order of precedence) a per-load override (`opts.autoBonding` passed to {@link Miew#load})
+   * and the global `autoBonding` setting.
+   * @returns {boolean} true if HETATM atoms should be excluded from auto-bonding.
+   */
+  excludeHetatmFromAutoBonding() {
+    return this._resolveAutoBondingMode() === 'nohetatm';
   }
   abort() {
     this._abort = true;
@@ -23629,7 +23968,8 @@ const {
   Sheet: PDBParser_Sheet,
   Strand: PDBParser_Strand,
   Bond: PDBParser_Bond,
-  Molecule: PDBParser_Molecule
+  Molecule: PDBParser_Molecule,
+  UnitCell: PDBParser_UnitCell
 } = chem;
 const TAG_LENGTH = 6;
 function nameToElement(name) {
@@ -23676,7 +24016,7 @@ class PDBParser extends Parser {
     this._options.fileType = 'pdb';
   }
   static canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && pdbStartRegexp.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && pdbStartRegexp.test(data);
   }
   _finalize() {
     this._fixBondsArray();
@@ -23684,18 +24024,19 @@ class PDBParser extends Parser {
 
     // keep crystallographic symmetry transformations
     const remark290 = this._remarks[290];
-    this._complex.symmetry = __WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(remark290) ? [] : remark290.matrices;
+    this._complex.symmetry = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(remark290) ? [] : remark290.matrices;
 
     // add loaded biological assemblies
     const remark350 = this._remarks[350];
-    this._complex.units = this._complex.units.concat(__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(remark350) ? [] : remark350.assemblies);
+    this._complex.units = this._complex.units.concat(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(remark350) ? [] : remark350.assemblies);
 
     // add loaded macromolecules
     this._finalizeMolecules();
 
     // create secondary structure etc.
     this._complex.finalize({
-      needAutoBonding: true,
+      needAutoBonding: this.resolveAutoBonding(true),
+      excludeHetatmFromAutoBonding: this.excludeHetatmFromAutoBonding(),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -23867,15 +24208,15 @@ class PDBParser extends Parser {
 
     // create remark parser if needed
     let remark = this._remarks[remarkNum];
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(remark)) {
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(remark)) {
       const RemarkParser = remarkParsers[remarkNum];
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isFunction(RemarkParser)) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isFunction(RemarkParser)) {
         this._remarks[remarkNum] = remark = new RemarkParser(this._complex);
       }
     }
 
     // delegate parsing
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(remark)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(remark)) {
       remark.parse(stream);
     }
   }
@@ -23967,9 +24308,24 @@ class PDBParser extends Parser {
     const line = stream.readInt(9, 10) || 1;
     metadata.title[line - 1] = stream.readString(11, 80).trim();
   }
+  _parseCRYST1(stream) {
+    const unitCell = PDBParser_UnitCell.create({
+      a: stream.readFloat(7, 15),
+      b: stream.readFloat(16, 24),
+      c: stream.readFloat(25, 33),
+      alpha: stream.readFloat(34, 40),
+      beta: stream.readFloat(41, 47),
+      gamma: stream.readFloat(48, 54),
+      spaceGroup: stream.readString(56, 66).trim()
+    });
+    if (unitCell) {
+      this._complex.unitCell = unitCell;
+    }
+  }
   static tagParsers = {
     HEADER: PDBParser.prototype._parseHEADER,
     'TITLE ': PDBParser.prototype._parseTITLE,
+    CRYST1: PDBParser.prototype._parseCRYST1,
     'ATOM  ': PDBParser.prototype._parseATOM,
     HETATM: PDBParser.prototype._parseATOM,
     ENDMDL: PDBParser.prototype._parseENDMDL,
@@ -23998,7 +24354,7 @@ class PDBParser extends Parser {
     while (!stream.end()) {
       const tag = stream.readString(1, TAG_LENGTH);
       const func = PDBParser.tagParsers[tag];
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isFunction(func)) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isFunction(func)) {
         func.call(this, stream);
       }
       stream.next();
@@ -24052,7 +24408,7 @@ class CMLParser extends Parser {
     this._options.fileType = 'cml';
   }
   static canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && cmlStartRegexp.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && cmlStartRegexp.test(data);
   }
   _rebuidBondIndexes(atoms, bonds) {
     const count = atoms.length;
@@ -24566,7 +24922,7 @@ class CMLParser extends Parser {
     this._complex.originalCML = data.originalCML;
     this._fixBondsArray();
     complex.finalize({
-      needAutoBonding: false,
+      needAutoBonding: this.resolveAutoBonding(false),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -24697,7 +25053,7 @@ class MMTFParser extends Parser {
   static canProbablyParse(data) {
     // check if it's binary MessagePack format containing a map (dictionary)
     // see https://github.com/msgpack/msgpack/blob/master/spec.md
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isArrayBuffer(data) && (getFirstByte(data) | 1) === 0xDF;
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArrayBuffer(data) && (getFirstByte(data) | 1) === 0xDF;
   }
   _onModel(_modelData) {}
   _onChain(chainData) {
@@ -24748,14 +25104,14 @@ class MMTFParser extends Parser {
   }
   _updateSecStructure(complex, residue, groupData) {
     const helixClasses = [3, -1, 1, -1, 5];
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(groupData) && groupData.secStruct === this._ssType) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(groupData) && groupData.secStruct === this._ssType) {
       residue._secondary = this._ssStruct;
       if (this._ssStruct) {
         this._ssStruct.term = residue;
       }
       return;
     }
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(groupData)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(groupData)) {
       // start new secondary structure
       const type = secStructToType[groupData.secStruct];
       this._ssType = groupData.secStruct;
@@ -25030,7 +25386,8 @@ class MMTFParser extends Parser {
     Array.prototype.push.apply(this._complex.units, this._parseAssemblyInfo(mmtfData));
     this._joinSynonymousChains();
     this._complex.finalize({
-      needAutoBonding: false,
+      needAutoBonding: this.resolveAutoBonding(false),
+      excludeHetatmFromAutoBonding: this.excludeHetatmFromAutoBonding(),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -25046,12 +25403,10 @@ MMTFParser.binary = true;
 class ParsingError extends Error {
   constructor(message, line, column) {
     super(`data:${line}:${column}: ${message}`);
-    if (Error.captureStackTrace) {
-      Error.captureStackTrace(this, ParsingError);
-    }
     this.name = 'ParsingError';
     this.parseLine = line;
     this.parseColumn = column;
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 /* harmony default export */ const parsers_ParsingError = (ParsingError);
@@ -25262,7 +25617,7 @@ function readCIF(source) {
           break;
         }
         value = _parseValue();
-        __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(block, key, value);
+        external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(block, key, value);
         state = 1; // block
         continue;
       } else if (state === 3) {
@@ -25289,7 +25644,7 @@ function readCIF(source) {
             for (let keyIndex = 0; keyIndex < keysCount; ++keyIndex) {
               value = [];
               values[keyIndex] = value;
-              __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(block, keys[keyIndex], value);
+              external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(block, keys[keyIndex], value);
             }
             state = 4;
             continue; // parse again in a different state
@@ -25344,7 +25699,8 @@ const {
   Sheet: CIFParser_Sheet,
   Strand: CIFParser_Strand,
   Assembly: CIFParser_Assembly,
-  Molecule: CIFParser_Molecule
+  Molecule: CIFParser_Molecule,
+  UnitCell: CIFParser_UnitCell
 } = chem;
 const cRequiredAtomFields = ['auth_seq_id', 'Cartn_x', 'Cartn_y', 'Cartn_z', 'label_atom_id'];
 const cSecondaryCoding = {
@@ -25366,7 +25722,7 @@ function getTypeFromId(string) {
  * @return {array, object} array or object
  */
 function arrize(arrayLikeObject) {
-  if (arrayLikeObject === null || arrayLikeObject === undefined || __WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(arrayLikeObject)) {
+  if (arrayLikeObject === null || arrayLikeObject === undefined || external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(arrayLikeObject)) {
     return arrayLikeObject;
   }
   return [arrayLikeObject];
@@ -25423,7 +25779,7 @@ function _getOperations(operList) {
   return ops;
 }
 function _extractOperations(assemblyGen, opsDict) {
-  assemblyGen = __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(assemblyGen) ? assemblyGen : `${assemblyGen}`;
+  assemblyGen = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(assemblyGen) ? assemblyGen : `${assemblyGen}`;
   const l = assemblyGen.replace(/\)\s*\(/g, '!').replace(/[()']/g, '');
   const groupStr = l.split('!');
   const gps = [];
@@ -25472,7 +25828,7 @@ class CIFParser extends Parser {
     this._options.fileType = 'cif';
   }
   static canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && /^\s*data_/i.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && /^\s*data_/i.test(data);
   }
   parseSync() {
     this.logger.info('Parsing CIF file..');
@@ -25494,8 +25850,10 @@ class CIFParser extends Parser {
     this._extractAssemblies(complex, complexData);
     this._extractMolecules(complex, complexData);
     this._extractMetadata(complex, complexData);
+    this._extractUnitCell(complex, complexData);
     complex.finalize({
-      needAutoBonding: true,
+      needAutoBonding: this.resolveAutoBonding(true),
+      excludeHetatmFromAutoBonding: this.excludeHetatmFromAutoBonding(),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing
     });
@@ -25820,6 +26178,39 @@ class CIFParser extends Parser {
       complex.units.push(asm);
     }
   }
+
+  /**
+   * Extract crystallographic unit cell from CIF structure
+   * @param {Complex} complex
+   * @param complexData
+   * @private
+   */
+  _extractUnitCell(complex, complexData) {
+    const {
+      cell
+    } = complexData;
+    if (!cell) {
+      return;
+    }
+    let spaceGroup = '';
+    const symmetry = complexData.symmetry || complexData.space_group;
+    if (symmetry) {
+      const rawSg = symmetry['space_group_name_H-M'] || symmetry.space_group_name_H_M || symmetry['name_H-M_alt'] || symmetry.name_H_M_alt || symmetry.space_group_name_Hall || '';
+      spaceGroup = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(rawSg) ? rawSg.replace(/^['"]|['"]$/g, '').trim() : '';
+    }
+    const unitCell = CIFParser_UnitCell.create({
+      a: parseFloat(cell.length_a),
+      b: parseFloat(cell.length_b),
+      c: parseFloat(cell.length_c),
+      alpha: parseFloat(cell.angle_alpha),
+      beta: parseFloat(cell.angle_beta),
+      gamma: parseFloat(cell.angle_gamma),
+      spaceGroup
+    });
+    if (unitCell) {
+      complex.unitCell = unitCell;
+    }
+  }
 }
 CIFParser.formats = ['cif', 'mmcif'];
 CIFParser.extensions = ['.cif', '.mmcif'];
@@ -25854,9 +26245,9 @@ class VolumeModel {
     this._header.dmax = 0;
   }
   _typedCheck() {
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isTypedArray(this._buff)) {
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isTypedArray(this._buff)) {
       this._buff = this._buff.buffer;
-    } else if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isArrayBuffer(this._buff)) {
+    } else if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArrayBuffer(this._buff)) {
       throw new TypeError('Expected ArrayBuffer or TypedArray');
     }
   }
@@ -25911,7 +26302,7 @@ class VolumeModel {
     return [this._header.extent[this._xyz2crs[0]], this._header.extent[this._xyz2crs[1]], this._header.extent[this._xyz2crs[2]]];
   }
   _getVolumeInfo() {
-    const volInfo = __WEBPACK_EXTERNAL_MODULE_lodash_default__.pick(this._header, ['dmean', 'dmin', 'dmax', 'sd', 'delta']);
+    const volInfo = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().pick(this._header, ['dmean', 'dmin', 'dmax', 'sd', 'delta']);
     volInfo.obtuseAngle = this._header.angles.map(angle => Number(angle >= Math.PI / 2));
     return volInfo;
   }
@@ -26102,7 +26493,7 @@ class XYZParser extends Parser {
     this._fileName = options.name;
   }
   static canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && /^\s*\d+ *\n[^\n]*\n\s*\w{1,3}\s+-?\d/.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && /^\s*\d+ *\n[^\n]*\n\s*\w{1,3}\s+-?\d/.test(data);
   }
   _parseToAtomsInf(source) {
     const endnAtoms = source.indexOf('\n');
@@ -26155,7 +26546,7 @@ class XYZParser extends Parser {
     this._parseToAtomsInf(this._data);
     this._parseAtomsInf();
     this._complex.finalize({
-      needAutoBonding: true,
+      needAutoBonding: this.resolveAutoBonding(true),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -26186,7 +26577,7 @@ class PubChemParser extends Parser {
     this._options.fileType = 'pubchem+json';
   }
   static canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && data[0] === '{';
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && data[0] === '{';
   }
   parseSync() {
     this.logger.info('Parsing PubChem JSON file...');
@@ -26198,7 +26589,7 @@ class PubChemParser extends Parser {
     if (complexData) {
       this._extractAtoms(complex, complexData);
       complex.finalize({
-        needAutoBonding: false,
+        needAutoBonding: this.resolveAutoBonding(false),
         detectAromaticLoops: this.settings.now.aromatic,
         enableEditing: this.settings.now.editing
       });
@@ -26211,7 +26602,7 @@ class PubChemParser extends Parser {
     if (!elements || aids.length !== elements.length) {
       throw new Error('Unable to parse atom elements');
     }
-    elements = __WEBPACK_EXTERNAL_MODULE_lodash_default__.fromPairs(__WEBPACK_EXTERNAL_MODULE_lodash_default__.zip(aids, elements));
+    elements = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().fromPairs(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().zip(aids, elements));
     const atoms = {};
     const coords = complexData.coords && complexData.coords[0];
     const model = coords && coords.conformers && coords.conformers[0];
@@ -26274,7 +26665,7 @@ class SDFStream {
   findNextDataItem() {
     let curStr = this.getNextString();
     let res = false;
-    while (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(curStr) && curStr.trim() !== '$$$$') {
+    while (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(curStr) && curStr.trim() !== '$$$$') {
       if (curStr.match(/>\s+<(.*)>/)) {
         res = true;
         break;
@@ -26285,7 +26676,7 @@ class SDFStream {
   }
   findNextCompoundStart() {
     let curStr = this.getCurrentString();
-    while (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(curStr) && curStr.trim() !== '$$$$') {
+    while (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(curStr) && curStr.trim() !== '$$$$') {
       curStr = this.getNextString();
     }
     this.setStart(++this._currentStringIndx);
@@ -26376,7 +26767,7 @@ class SDFParser extends Parser {
     this._atomsIndexes = [];
   }
   canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(data) && sdfAndMolRegexp.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(data) && sdfAndMolRegexp.test(data);
   }
   _parseHeader(stream) {
     const molecule = {};
@@ -26582,7 +26973,7 @@ class SDFParser extends Parser {
     this._complex.units = this._complex.units.concat(this._assemblies);
     this._buildMolecules();
     this._complex.finalize({
-      needAutoBonding: false,
+      needAutoBonding: this.resolveAutoBonding(false),
       detectAromaticLoops: false,
       enableEditing: false,
       serialAtomMap: this._serialAtomMap
@@ -26836,7 +27227,7 @@ class GROParser extends Parser {
    * @returns {boolean} true if this file is in ascii, false otherwise
    */
   canProbablyParse(data) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(this._data) && /^\s*[^\n]*\n\s*\d+ *\n\s*\d+[^\n\d]{3}\s*\w+\s*\d+\s*-?\d/.test(data);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(this._data) && /^\s*[^\n]*\n\s*\d+ *\n\s*\d+[^\n\d]{3}\s*\w+\s*\d+\s*-?\d/.test(data);
   }
 
   /**
@@ -26929,7 +27320,7 @@ class GROParser extends Parser {
     this._complex._molecules[0] = molecule;
     this._molecules.push(molecule);
     this._complex.finalize({
-      needAutoBonding: true,
+      needAutoBonding: this.resolveAutoBonding(true),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -27230,7 +27621,7 @@ class MOL2Parser extends Parser {
     this._fixBondsArray();
     this._finalizeMolecules();
     this._complex.finalize({
-      needAutoBonding: false,
+      needAutoBonding: this.resolveAutoBonding(false),
       detectAromaticLoops: this.settings.now.aromatic,
       enableEditing: this.settings.now.editing,
       serialAtomMap: this._serialAtomMap
@@ -27375,12 +27766,12 @@ class PDBResult {
     } else {
       this._tag = tag;
     }
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(numeration)) {
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(numeration)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(numeration)) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(numeration)) {
         this._tagStrNum = numeration;
         this._numeration = true;
         this._fixedNumeration = true;
-      } else if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isBoolean(numeration)) {
+      } else if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isBoolean(numeration)) {
         this._tagStrNum = 0;
         this._numeration = numeration;
         this._fixedNumeration = false;
@@ -27432,16 +27823,16 @@ class PDBResult {
     let curStr = this._resultArray[this._currentStr];
     let str;
     const curStrLength = curStr ? curStr.length : 0;
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(string)) {
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(string)) {
       return;
     }
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(begin)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(begin)) {
       begin = curStrLength + 1;
     }
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(end)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(end)) {
       end = curStrLength + string.length;
     }
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(string)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(string)) {
       str = string.toString();
     } else {
       str = string;
@@ -27559,7 +27950,7 @@ class PDBExporter extends Exporter {
     for (let i = 0; i < this._tags.length; i++) {
       const tag = this._tags[i];
       const func = this._tagExtractors[tag];
-      if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isFunction(func)) {
+      if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isFunction(func)) {
         func.call(this, result);
       }
     }
@@ -27649,7 +28040,7 @@ class PDBExporter extends Exporter {
     const helices = this._source._helices;
     for (let i = 0; i < helices.length; i++) {
       const helix = helices[i];
-      const helixClass = __WEBPACK_EXTERNAL_MODULE_lodash_default__.invert(typeByPDBHelixClass);
+      const helixClass = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().invert(typeByPDBHelixClass);
       result.newString();
       result.writeString(helix.serial, 10, 8);
       result.writeString(helix.name, 14, 12);
@@ -28397,7 +28788,7 @@ class FBXInfoExtractor {
    * @returns {number} number of model-material pair
    */
   _checkExistingMaterial(material) {
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.findIndex(this._materials, m => __WEBPACK_EXTERNAL_MODULE_lodash_default__.isEqual(m, material));
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().findIndex(this._materials, m => external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEqual(m, material));
   }
   _gatherCylindersColoringInfo(geo) {
     const instCount = geo.instanceCount;
@@ -28969,7 +29360,9 @@ FBXExporter.SourceClass = src_ComplexVisual;
 
 
 
+
 /* harmony default export */ const io = ({
+  CancellationError: CancellationError,
   loaders: loaders,
   parsers: parsers,
   exporters: exporters
@@ -29650,7 +30043,17 @@ ObjectControls.prototype.mousedown = function (event) {
         }
       }
       this._affectedObj = workWithAltObj ? this._altObj : this._mainObj;
-      this._state = workWithAltObj && event.ctrlKey && this._isTranslationAllowed ? STATE.TRANSLATE : STATE.ROTATE;
+      if (event.altKey) {
+        this._state = workWithAltObj && event.ctrlKey && this._isTranslationAllowed ? STATE.TRANSLATE : STATE.ROTATE;
+      } else if (event.ctrlKey) {
+        this._state = STATE.SCALE;
+      } else {
+        this._state = STATE.ROTATE;
+      }
+    } else if (event.button === 1) {
+      this._affectedObj.stop();
+      this._affectedObj = this._mainObj;
+      this._state = STATE.SCALE;
     } else if (event.button === 2) {
       this._state = STATE.TRANSLATE_PIVOT;
     }
@@ -29659,7 +30062,7 @@ ObjectControls.prototype.mousedown = function (event) {
     this.convertMouseToOnCircle(this._mouseCurPos, event.pageX, event.pageY);
     this._mousePrevPos.copy(this._mouseCurPos);
   }
-  if (this._state === STATE.TRANSLATE || this._state === STATE.TRANSLATE_PIVOT) {
+  if (this._state === STATE.TRANSLATE || this._state === STATE.TRANSLATE_PIVOT || this._state === STATE.SCALE) {
     this.convertMouseToViewport(this._mouseCurPos, event.pageX, event.pageY);
     this._mousePrevPos.copy(this._mouseCurPos);
   }
@@ -29687,12 +30090,22 @@ ObjectControls.prototype.mousemove = function (event) {
       this.convertMouseToViewport(this._mouseCurPos, event.pageX, event.pageY);
       this.translatePivotByMouse();
       break;
+    case STATE.SCALE:
+      if (settings.now.zooming?.drag) {
+        this._mousePrevPos.copy(this._mouseCurPos);
+        this.convertMouseToViewport(this._mouseCurPos, event.pageX, event.pageY);
+        const deltaY = this._mouseCurPos.y - this._mousePrevPos.y;
+        let factor = 1.0 + deltaY;
+        factor = Math.max(factor, 0.01);
+        this.scale(factor);
+      }
+      break;
     default:
       break;
   }
 };
 ObjectControls.prototype.mousewheel = function (event) {
-  if (this.enabled === false || !settings.now.zooming || this._state !== STATE.NONE || event.shiftKey) {
+  if (this.enabled === false || !settings.now.zooming?.wheel || this._state !== STATE.NONE || event.shiftKey) {
     return;
   }
   event.preventDefault();
@@ -29761,7 +30174,7 @@ ObjectControls.prototype.touchmove = function (event) {
       this._lastMouseMoveTime = this._clock.getElapsedTime();
       break;
     case STATE.SCALE:
-      if (settings.now.zooming) {
+      if (settings.now.zooming?.touch) {
         // update scale
         const dx = event.touches[0].pageX - event.touches[1].pageX;
         const dy = event.touches[0].pageY - event.touches[1].pageY;
@@ -30440,7 +30853,7 @@ class SceneObject {
      * @type {object}
      */
     this.params = params;
-    this.opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(utils.deriveDeep(settings.now.objects[this.type], true), opts);
+    this.opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(utils.deriveDeep(settings.now.objects[this.type], true), opts);
     this.needsRebuild = false;
     this._mesh = null;
     this.id = null;
@@ -30458,7 +30871,7 @@ class SceneObject {
       params: this.params
     };
     const diff = utils.objectsDiff(this.opts, settings.now.modes[this.id]);
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
       result.opts = diff;
     }
     return result;
@@ -31021,7 +31434,7 @@ function _chunkString(string, chunkLen) {
  */
 function Cookies(context, opts) {
   this.context = context;
-  this._opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge({
+  this._opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge({
     path: '/'
   }, opts);
 }
@@ -31499,6 +31912,7 @@ const ScreenQuadFromDistortionTex_namespaceObject = "/*\r\n * GLSL Version: ES 1
 
 
 
+
 const {
   selectors: Miew_selectors,
   Atom: Miew_Atom,
@@ -31570,7 +31984,7 @@ function chooseFogColor() {
  */
 function Miew(opts) {
   utils_EventDispatcher.call(this);
-  this._opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge({
+  this._opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge({
     settingsCookie: 'settings',
     cookiePath: '/'
   }, opts);
@@ -31579,7 +31993,7 @@ function Miew(opts) {
   /** @type {ViewInterpolator} */
   this._interpolator = new ViewInterpolator();
   /** @type {HTMLElement} */
-  this._container = opts && opts.container || document.getElementById('miew-container') || __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(document.getElementsByClassName('miew-container')) || document.body;
+  this._container = opts && opts.container || document.getElementById('miew-container') || external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(document.getElementsByClassName('miew-container')) || document.body;
   /** @type {HTMLElement} */
   this._containerRoot = this._container;
 
@@ -32989,7 +33403,7 @@ Miew.prototype.resetView = function () {
   });
 };
 Miew.prototype._export = function (format) {
-  const TheExporter = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.exporters.find({
+  const TheExporter = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.exporters.find({
     format
   }));
   if (!TheExporter) {
@@ -33020,7 +33434,7 @@ const rePdbId = /^(?:(pdb|cif|ccp4|dsn6):\s*)?(\d[a-z\d]{3})$/i;
 const rePubchem = /^(?:pc|pubchem):\s*([a-z]+)$/i;
 const reUrlScheme = /^([a-z][a-z\d\-+.]*):/i;
 function resolveSourceShortcut(source, opts) {
-  if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(source)) {
+  if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(source)) {
     return source;
   }
 
@@ -33081,7 +33495,7 @@ function updateBinaryMode(opts) {
 
   // detect by format
   if (opts.fileType !== undefined) {
-    const TheParser = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.parsers.find({
+    const TheParser = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.parsers.find({
       format: opts.fileType
     }));
     if (TheParser) {
@@ -33093,7 +33507,7 @@ function updateBinaryMode(opts) {
 
   // detect by file extension
   if (binary === undefined && opts.fileExt !== undefined) {
-    const TheParser = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.parsers.find({
+    const TheParser = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.parsers.find({
       ext: opts.fileExt
     }));
     if (TheParser) {
@@ -33116,9 +33530,10 @@ function updateBinaryMode(opts) {
   opts.binary = binary || false;
 }
 function _fetchData(source, opts, job) {
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
     if (job.shouldCancel()) {
-      throw new Error('Operation cancelled');
+      reject(new CancellationError('Operation cancelled'));
+      return;
     }
     job.notify({
       type: 'fetching'
@@ -33128,19 +33543,20 @@ function _fetchData(source, opts, job) {
     source = resolveSourceShortcut(source, opts);
 
     // detect a proper loader
-    const TheLoader = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.loaders.find({
+    const TheLoader = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.loaders.find({
       type: opts.sourceType,
       source
     }));
     if (!TheLoader) {
-      throw new Error(LOADER_NOT_FOUND);
+      reject(new Error(LOADER_NOT_FOUND));
+      return;
     }
 
     // split file name
     const fileName = opts.fileName || TheLoader.extractName(source);
     if (fileName) {
       const [name, fileExt] = utils.splitFileName(fileName);
-      __WEBPACK_EXTERNAL_MODULE_lodash_default__.defaults(opts, {
+      external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().defaults(opts, {
         name,
         fileExt,
         fileName
@@ -33153,15 +33569,15 @@ function _fetchData(source, opts, job) {
     // FIXME: All new settings retrieved from server are applied after the loading is complete. However, we need some
     // flags to alter the loading process itself. Here we apply them in advance. Dirty hack. Kill the server, remove
     // all hacks and everybody's happy.
-    let newOptions = __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(opts, 'preset.expression');
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(newOptions)) {
+    let newOptions = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(opts, 'preset.expression');
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(newOptions)) {
       newOptions = JSON.parse(newOptions);
       if (newOptions && newOptions.settings) {
         const keys = ['singleUnit'];
         for (let keyIndex = 0, keyCount = keys.length; keyIndex < keyCount; ++keyIndex) {
           const key = keys[keyIndex];
-          const value = __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(newOptions.settings, key);
-          if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(value)) {
+          const value = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(newOptions.settings, key);
+          if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(value)) {
             settings.set(key, value);
           }
         }
@@ -33191,14 +33607,16 @@ function _fetchData(source, opts, job) {
     }).catch(error => {
       console.timeEnd('fetch');
       opts.context.logger.debug(error.message);
-      if (error.stack) {
-        opts.context.logger.debug(error.stack);
+      if (!(error instanceof CancellationError)) {
+        if (error.stack) {
+          opts.context.logger.debug(error.stack);
+        }
+        opts.context.logger.error('Fetching failed');
+        job.notify({
+          type: 'fetchingDone',
+          error
+        });
       }
-      opts.context.logger.error('Fetching failed');
-      job.notify({
-        type: 'fetchingDone',
-        error
-      });
       throw error;
     });
     resolve(promise);
@@ -33206,12 +33624,12 @@ function _fetchData(source, opts, job) {
 }
 function _parseData(data, opts, job) {
   if (job.shouldCancel()) {
-    return Promise.reject(new Error('Operation cancelled'));
+    return Promise.reject(new CancellationError('Operation cancelled'));
   }
   job.notify({
     type: 'parsing'
   });
-  const TheParser = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.parsers.find({
+  const TheParser = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.parsers.find({
     format: opts.fileType,
     ext: opts.fileExt,
     data
@@ -33234,14 +33652,16 @@ function _parseData(data, opts, job) {
     console.timeEnd('parse');
     opts.error = error;
     opts.context.logger.debug(error.message);
-    if (error.stack) {
-      opts.context.logger.debug(error.stack);
+    if (!(error instanceof CancellationError)) {
+      if (error.stack) {
+        opts.context.logger.debug(error.stack);
+      }
+      opts.context.logger.error('Parsing failed');
+      job.notify({
+        type: 'parsingDone',
+        error
+      });
     }
-    opts.context.logger.error('Parsing failed');
-    job.notify({
-      type: 'parsingDone',
-      error
-    });
     throw error;
   });
 }
@@ -33254,10 +33674,13 @@ function _parseData(data, opts, job) {
  * @param {string=} opts.fileType - Data contents type (e.g. 'pdb', 'cml').
  * @param {string=} opts.mdFile - .nc file path.
  * @param {boolean=} opts.keepRepsInfo - prevent reset of object and reps information.
+ * @param {string=} opts.autoBonding - Override the `autoBonding` setting for this load only
+ *   ('default'|'disable'|'force'|'nohetatm'). 'nohetatm' only has an effect for formats with a
+ *   genuine per-atom HETATM distinction (PDB, CIF, MMTF).
  * @returns {Promise} name of the visual that was added to the viewer
  */
 Miew.prototype.load = function (source, opts) {
-  opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge({}, opts, {
+  opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge({}, opts, {
     context: this
   });
 
@@ -33306,6 +33729,10 @@ Miew.prototype.load = function (source, opts) {
     const name = this._onLoad(object, opts);
     return onLoadEnd(name);
   }).catch(err => {
+    if (err instanceof CancellationError) {
+      this.logger.debug('Loading cancelled');
+      return onLoadEnd(undefined);
+    }
     this.logger.error('Could not load data');
     this.logger.debug(err);
     throw onLoadEnd(err);
@@ -33480,7 +33907,7 @@ Miew.prototype._onLoad = function (dataSource, opts) {
     this._curVisualName = visualName;
     const desc = this.info();
     this.logger.info(`Parsed ${opts.fileName} (${desc.atoms} atoms, ${desc.bonds} bonds, ${desc.residues} residues, ${desc.chains} chains).`);
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(this._opts.unit)) {
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(this._opts.unit)) {
       complex.setCurrentUnit(this._opts.unit);
     }
     if (opts.preset) {
@@ -33545,7 +33972,7 @@ Miew.prototype.resetEd = function () {
 };
 Miew.prototype.loadEd = function (source) {
   this.resetEd();
-  const TheLoader = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.loaders.find({
+  const TheLoader = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.loaders.find({
     source
   }));
   if (!TheLoader) {
@@ -33557,7 +33984,7 @@ Miew.prototype.loadEd = function (source) {
   });
   loader.context = this;
   return loader.load().then(data => {
-    const TheParser = __WEBPACK_EXTERNAL_MODULE_lodash_default__.head(io.parsers.find({
+    const TheParser = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().head(io.parsers.find({
       format: 'ccp4'
     }));
     if (!TheParser) {
@@ -33631,7 +34058,7 @@ Miew.prototype.changeUnit = function (unitIdx, name) {
   if (unitIdx === undefined) {
     return currentUnitInfo();
   }
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(unitIdx)) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(unitIdx)) {
     unitIdx = Math.max(parseInt(unitIdx, 10), 0);
   }
   if (visual.getComplex().setCurrentUnit(unitIdx)) {
@@ -34489,7 +34916,7 @@ Miew.prototype.setOptions = function (opts) {
   if (opts.reps) {
     this._opts.reps = null;
   }
-  __WEBPACK_EXTERNAL_MODULE_lodash_default__.merge(this._opts, opts);
+  external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().merge(this._opts, opts);
   if (opts.settings) {
     this.set(opts.settings);
   }
@@ -34513,7 +34940,7 @@ Miew.prototype.setOptions = function (opts) {
   const visual = this._getComplexVisual();
   if (visual) {
     visual.getComplex().resetCurrentUnit();
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isNumber(opts.unit)) {
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isNumber(opts.unit)) {
       visual.getComplex().setCurrentUnit(opts.unit);
     }
     this.resetView();
@@ -34609,7 +35036,7 @@ Miew.prototype.removeObject = function (index) {
  * @returns {string} URL
  */
 Miew.prototype.getURL = function (opts) {
-  return options.toURL(this.getState(__WEBPACK_EXTERNAL_MODULE_lodash_default__.defaults(opts, {
+  return options.toURL(this.getState(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().defaults(opts, {
     compact: true,
     settings: false,
     view: false
@@ -34626,7 +35053,7 @@ Miew.prototype.getURL = function (opts) {
  * @returns {string} script
  */
 Miew.prototype.getScript = function (opts) {
-  return options.toScript(this.getState(__WEBPACK_EXTERNAL_MODULE_lodash_default__.defaults(opts, {
+  return options.toScript(this.getState(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().defaults(opts, {
     compact: true,
     settings: true,
     view: true
@@ -34656,7 +35083,7 @@ Miew.prototype._compareReps = function (complexVisual, compareWithDefaults) {
   let emptyReps = true;
   for (let i = 0, n = repCount; i < n; ++i) {
     repsDiff[i] = complexVisual.repGet(i).compare(compare ? currPreset[i] : null);
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(repsDiff[i])) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(repsDiff[i])) {
       emptyReps = false;
     }
   }
@@ -34676,7 +35103,7 @@ Miew.prototype._compareReps = function (complexVisual, compareWithDefaults) {
    */
 Miew.prototype.getState = function (opts) {
   const state = {};
-  opts = __WEBPACK_EXTERNAL_MODULE_lodash_default__.defaults(opts, {
+  opts = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().defaults(opts, {
     compact: true,
     settings: false,
     view: false
@@ -34726,7 +35153,7 @@ Miew.prototype.getState = function (opts) {
   // settings
   if (opts.settings) {
     const diff = this.settings.getDiffs(false);
-    if (!__WEBPACK_EXTERNAL_MODULE_lodash_default__.isEmpty(diff)) {
+    if (!external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isEmpty(diff)) {
       state.settings = diff;
     }
   }
@@ -34816,7 +35243,7 @@ Miew.prototype._embedWebXR = function () {
 };
 Miew.prototype._initOnSettingsChanged = function () {
   const on = (props, func) => {
-    props = __WEBPACK_EXTERNAL_MODULE_lodash_default__.isArray(props) ? props : [props];
+    props = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isArray(props) ? props : [props];
     props.forEach(prop => {
       this.settings.addEventListener(`change:${prop}`, func);
     });
@@ -34946,6 +35373,12 @@ Miew.prototype._initOnSettingsChanged = function () {
       this._needRender = true;
     }
   });
+  on('unitCell', () => {
+    this._forEachComplexVisual(visual => {
+      visual.showUnitCell(settings.now.unitCell);
+    });
+    this._needRender = true;
+  });
   on(['axes', 'fxaa', 'ao', 'outline.on', 'outline.color', 'outline.threshold', 'outline.thickness'], () => {
     this._needRender = true;
   });
@@ -34971,7 +35404,7 @@ Miew.prototype.select = function (expression, append) {
     return;
   }
   let sel = expression;
-  if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isString(expression)) {
+  if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isString(expression)) {
     sel = Miew_selectors.parse(expression).selector;
   }
   visual.select(sel, append);
@@ -35340,12 +35773,12 @@ Miew.prototype.motm = function () {
     visual.resetReps(rep);
   });
 };
-Miew.prototype.VERSION =  true && "0.12.0" || 0;
+Miew.prototype.VERSION =  true && "0.13.0" || 0;
 
 // Uncomment this to get debug trace:
 // Miew.prototype.debugTracer = new utils.DebugTracer(Miew.prototype);
 
-__WEBPACK_EXTERNAL_MODULE_lodash_default__.assign(Miew, /** @lends Miew */{
+external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().assign(Miew, /** @lends Miew */{
   VERSION: Miew.prototype.VERSION,
   registeredPlugins: [],
   // export namespaces // TODO: WIP: refactoring external interface
@@ -35374,7 +35807,7 @@ __WEBPACK_EXTERNAL_MODULE_lodash_default__.assign(Miew, /** @lends Miew */{
    * var miew = new Miew(opts);
    */
   thirdParty: {
-    lodash: __WEBPACK_EXTERNAL_MODULE_lodash_default__,
+    lodash: (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default()),
     three: external_module_three_commonjs_three_commonjs2_three_amd_three_root_THREE_namespaceObject
   }
 });
@@ -35742,11 +36175,11 @@ class CLIUtils {
     return helpData;
   }
   help(path) {
-    if (__WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(path)) {
-      return `${this.joinHelpStr(MiewCLIHelp.$help)}\n${__WEBPACK_EXTERNAL_MODULE_lodash_default__.slice(__WEBPACK_EXTERNAL_MODULE_lodash_default__.sortBy(__WEBPACK_EXTERNAL_MODULE_lodash_default__.keys(MiewCLIHelp)), 1).join(', ')}\n`;
+    if (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(path)) {
+      return `${this.joinHelpStr(MiewCLIHelp.$help)}\n${external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().slice(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().sortBy(external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().keys(MiewCLIHelp)), 1).join(', ')}\n`;
     }
-    const helpItem = __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(MiewCLIHelp, path);
-    return __WEBPACK_EXTERNAL_MODULE_lodash_default__.isUndefined(helpItem) ? this.help() : `${this.joinHelpStr(helpItem.$help)}\n`;
+    const helpItem = external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(MiewCLIHelp, path);
+    return external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().isUndefined(helpItem) ? this.help() : `${this.joinHelpStr(helpItem.$help)}\n`;
   }
   load(miew, arg) {
     if (miew === undefined || arg === undefined || arg === '-f') {
@@ -35795,7 +36228,11 @@ class CLIUtils {
   propagateProp(path, arg) {
     if (path !== undefined) {
       let argExc = {};
-      const adapter = Miew_cli_options.adapters[typeof __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(Miew_cli_settings.defaults, path)];
+      let adapter = Miew_cli_options.adapters[typeof external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(Miew_cli_settings.defaults, path)];
+      if (path === 'zooming') {
+        // for backward compatibility
+        adapter = Miew_cli_options.adapters.boolean;
+      }
       if (adapter === undefined) {
         const pathExc = {
           message: `${path} is not existed`
@@ -35819,8 +36256,9 @@ class CLIUtils {
         arg = arg.replace(/\\n/g, '\n'); // NOSONAR
       }
       if (arg !== undefined && adapter(arg) !== arg && adapter(arg) !== arg > 0) {
+        const expectedType = path === 'zooming' ? 'boolean' : typeof external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().get(Miew_cli_settings.defaults, path);
         argExc = {
-          message: `${path} must be a "${typeof __WEBPACK_EXTERNAL_MODULE_lodash_default__.get(Miew_cli_settings.defaults, path)}"`
+          message: `${path} must be a "${expectedType}"`
         };
         throw argExc;
       }
@@ -35868,7 +36306,7 @@ ArgList.prototype.toJSO = function (cliUtils, cmd, arg) {
   const res = {};
   const list = this._values;
   for (let i = 0, n = list.length; i < n; ++i) {
-    __WEBPACK_EXTERNAL_MODULE_lodash_default__.set(res, list[i].id, cliUtils.propagateProp(`${keyRemap(cmd)}.${arg}.${list[i].id}`, list[i].val));
+    external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default().set(res, list[i].id, cliUtils.propagateProp(`${keyRemap(cmd)}.${arg}.${list[i].id}`, list[i].val));
   }
   return res;
 };
@@ -35883,7 +36321,7 @@ cliutils.miew = null;
 cliutils.echo = null;
 cliutils.representations = representationsStorage;
 cliutils.utils = utilFunctions;
-cliutils._ = __WEBPACK_EXTERNAL_MODULE_lodash_default__;
+cliutils._ = (external_module_lodash_default_commonjs_lodash_commonjs2_lodash_amd_lodash_root_default());
 cliutils.CreateObjectPair = CreateObjectPair;
 cliutils.keyRemap = keyRemap;
 cliutils.Context = Miew_cli_selectors.Context;
@@ -35893,9 +36331,9 @@ cliutils.notimplemented = function () {
   return this.NULL;
 };
 src_Miew.prototype.script = function (script, _printCallback, _errorCallback) {
-  MiewCLIParser.parser.yy.miew = this;
-  MiewCLIParser.parser.yy.echo = _printCallback;
-  MiewCLIParser.parser.yy.error = _errorCallback;
+  MiewCLIParser/* parser */.K.yy.miew = this;
+  MiewCLIParser/* parser */.K.yy.echo = _printCallback;
+  MiewCLIParser/* parser */.K.yy.error = _errorCallback;
   if (this.cmdQueue === undefined) {
     this.cmdQueue = [];
   }
@@ -35919,20 +36357,20 @@ src_Miew.prototype.callNextCmd = function () {
     const res = {};
     res.success = false;
     try {
-      MiewCLIParser.parser.parse(cmd);
+      MiewCLIParser/* parser */.K.parse(cmd);
       res.success = true;
     } catch (e) {
       res.error = e.message;
-      MiewCLIParser.parser.yy.error(res.error);
+      MiewCLIParser/* parser */.K.yy.error(res.error);
       this.finishAwaitingCMDInProcess();
     }
     return res;
   }
   return '';
 };
-MiewCLIParser.parser.yy = cliutils;
+MiewCLIParser/* parser */.K.yy = cliutils;
 // workaround for incorrect JISON parser generator for AMD module
-MiewCLIParser.parser.yy.parseError = MiewCLIParser.parser.parseError;
+MiewCLIParser/* parser */.K.yy.parseError = MiewCLIParser/* parser */.K.parseError;
 ;// ./src/index.js
 
 

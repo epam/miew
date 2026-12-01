@@ -1,6 +1,6 @@
 {
   "name": "miew-monorepo",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "license": "MIT",
   "private": true,
   "workspaces": [
@@ -13,7 +13,11 @@
   "scripts": {
     "clean": "rimraf coverage && yarn workspaces foreach -ptv run clean",
     "merge-cover": "mkdirp coverage && lcov-result-merger 'packages/*/coverage/lcov.info' 'coverage/lcov.info' --prepend-source-files --prepend-path-fix '..'",
-    "ci": "yarn workspaces foreach -ptv run ci"
+    "ci": "yarn test:tools && yarn workspaces foreach -ptv run ci",
+    "test:tools": "node --test \"tools/**/*.test.mjs\"",
+    "release:prepare": "node tools/release.mjs prepare",
+    "release:check": "node tools/release.mjs check",
+    "release:publish": "node tools/release.mjs publish"
   },
   "devDependencies": {
     "lcov-result-merger": "^6.0.0",

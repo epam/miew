@@ -31,6 +31,7 @@ Guidance for AI coding agents working in the Miew monorepo.
 - Monorepo full CI: `yarn ci`
 - Fast core validation: `cd packages/miew && yarn ci-fast`
 - Package scripts: `yarn workspace <miew|miew-app|miew-react> <lint|test|build|...>`
+- Release: `yarn release:prepare <version>`, `yarn release:check`, `yarn release:publish` (see "Releasing a Version" in [CONTRIBUTING.md](CONTRIBUTING.md))
 - Run project checks through package scripts, not raw tool binaries.
 
 ## Git & Commits
