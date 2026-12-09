@@ -71,6 +71,11 @@ const configureLib = (libName, libFile, libType) => () => ({
   experiments: {
     outputModule: libType === 'module',
   },
+  optimization: {
+    // Library output is minified by the consumer's bundler. Minifying here only hurts debugging
+    // and lets Terser misplace /*#__PURE__*/ annotations, which makes Rollup/Vite warn.
+    minimize: false,
+  },
   devtool: 'source-map',
 });
 
