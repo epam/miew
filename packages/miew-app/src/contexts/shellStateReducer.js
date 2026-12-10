@@ -8,6 +8,8 @@ export function shellStateReducer(state, action) {
       return { ...state, isTerminalVisible: !state.isTerminalVisible };
     case 'togglePanelList':
       return { ...state, isPanelListVisible: !state.isPanelListVisible };
+    case 'closePanelList':
+      return state.isPanelListVisible ? { ...state, isPanelListVisible: false } : state;
     case 'togglePopover':
       return { ...state, popover: state.popover === action.name ? null : action.name };
     case 'closePopover':

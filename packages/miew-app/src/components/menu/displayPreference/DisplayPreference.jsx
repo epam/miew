@@ -18,6 +18,32 @@ function DisplayPreferences({ preferenceName }) {
     return registry.all.map((E) => new E());
   }, [preferenceName]);
 
+  useEffect(() => {
+    const handleClickOutside = ({ target }) => {
+      const pane = ref.current;
+      if (!pane) {
+        return;
+      }
+
+      const element = target instanceof Element ? target : target?.parentElement;
+      if (!element) {
+        return;
+      }
+
+      const trigger = element.closest('[data-preference-trigger]');
+      if (trigger && trigger.getAttribute('data-preference-trigger') === preferenceName) {
+        return;
+      }
+
+      if (!pane.contains(element)) {
+        closePopover(preferenceName);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, [preferenceName, closePopover]);
+
   if (!miew) {
     return null;
   }
@@ -39,32 +65,6 @@ function DisplayPreferences({ preferenceName }) {
       }}
     />
   ));
-
-  const handleClickOutside = ({ target }) => {
-    const pane = ref.current;
-    if (!pane) {
-      return;
-    }
-
-    const element = target instanceof Element ? target : target?.parentElement;
-    if (!element) {
-      return;
-    }
-
-    const trigger = element.closest('[data-preference-trigger]');
-    if (trigger && trigger.getAttribute('data-preference-trigger') === preferenceName) {
-      return;
-    }
-
-    if (!pane.contains(element)) {
-      closePopover(preferenceName);
-    }
-  };
-
-  useEffect(() => {
-    document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
-  }, []);
 
   return (
     <div className="display-preference-container" ref={ref}>

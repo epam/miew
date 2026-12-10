@@ -75,6 +75,18 @@ describe('<App> shell state', () => {
     expect(miew.run).toHaveBeenCalledTimes(1);
   });
 
+  it('closes the panel list and resumes Miew when a tool runs', () => {
+    const miew = renderApp();
+    fireEvent.click(screen.getByLabelText('Menu'));
+    fireEvent.click(screen.getByText('Tools'));
+    miew.run.mockClear();
+
+    fireEvent.click(screen.getByText('Reset view'));
+    expect(miew.resetView).toHaveBeenCalledTimes(1);
+    expect(miew.run).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('.root').classList.contains('panel-list-open')).toBe(false);
+  });
+
   it('blurs the canvas with the panel list through a root class, not a global query', () => {
     renderApp();
     const root = document.querySelector('.root');

@@ -14,6 +14,7 @@ export const ShellStateProvider = ({ children }) => {
   const actions = useMemo(() => ({
     toggleTerminal: () => dispatch({ type: 'toggleTerminal' }),
     togglePanelList: () => dispatch({ type: 'togglePanelList' }),
+    closePanelList: () => dispatch({ type: 'closePanelList' }),
     togglePopover: (name) => dispatch({ type: 'togglePopover', name }),
     closePopover: (name) => dispatch({ type: 'closePopover', name }),
   }), []);

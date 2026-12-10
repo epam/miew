@@ -27,6 +27,7 @@ export default function createMockMiew() {
         }
       }),
     },
+    resetView: jest.fn(),
     run: jest.fn(),
     halt: jest.fn(),
     emit(name, event = {}) {

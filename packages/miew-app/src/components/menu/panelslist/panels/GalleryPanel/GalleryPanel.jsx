@@ -68,7 +68,7 @@ const galleryPanels = [
 ];
 
 function GalleryPanel() {
-  const { togglePanelList } = useShellActions();
+  const { closePanelList } = useShellActions();
   const miew = useMiew();
 
   const renderGalleryButtons = () => galleryPanels.map(({
@@ -78,7 +78,7 @@ function GalleryPanel() {
         key={index}
         className="gallery-panel-button"
         onClick={() => {
-          togglePanelList();
+          closePanelList();
           miew.load(value).then(() => miew.setOptions(query || ''));
         }}
       >
