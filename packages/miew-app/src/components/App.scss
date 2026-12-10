@@ -32,3 +32,8 @@ h3 {
   overflow: hidden;
   position: relative;
 }
+
+// The panel list covers the paused canvas; blur it without a global DOM query.
+.root.panel-list-open .miew-canvas {
+  filter: blur(10px);
+}

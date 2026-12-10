@@ -1,18 +1,18 @@
 import React from 'react';
 
 import Titlebar from '../../containers/TitlebarContainer';
-import PanelList from '../../containers/PanelListContainer';
-import DisplayColor from '../../containers/DisplayColorContainer';
-import DisplayMode from '../../containers/DisplayModeContainer';
-import Terminal from '../../containers/TerminalContainer';
+import PanelList from './panelslist/PanelsList.jsx';
+import DisplayPreference from './displayPreference/DisplayPreference.jsx';
+import Terminal from './terminal/Terminal.jsx';
+import { useShellState } from '../../contexts/ShellStateContext';
 
-const Menu = ({
-  isPanelListVisible, isDisplayColorVisible, isDisplayModeVisible, isTerminalVisible,
-}) => <div id="miew-menu">
+const Menu = () => {
+  const { isTerminalVisible, isPanelListVisible, popover } = useShellState();
+  return <div id="miew-menu">
       <Titlebar/>
       {isPanelListVisible && <PanelList/>}
-      {isDisplayColorVisible && <DisplayColor preferenceName={'colorer'}/>}
-      {isDisplayModeVisible && <DisplayMode preferenceName={'mode'}/>}
-      {<Terminal isTerminalVisible={isTerminalVisible}/>}
+      {popover && <DisplayPreference preferenceName={popover}/>}
+      <Terminal isTerminalVisible={isTerminalVisible}/>
     </div>;
+};
 export default Menu;

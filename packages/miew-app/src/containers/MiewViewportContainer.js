@@ -1,14 +1,13 @@
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 import MiewViewport from '../components/viewport/MiewViewport.jsx';
-import {
-  updateLoadingStage,
-} from '../actions';
+import { updateLoadingStage } from '../reducers/info';
+import { useShellState } from '../contexts/ShellStateContext';
 
 const MiewViewportContainer = (props) => {
   const dispatch = useDispatch();
-  const frozen = useSelector((state) => state.visiblePanels?.visibility);
+  const { frozen } = useShellState();
 
   return (
     <MiewViewport

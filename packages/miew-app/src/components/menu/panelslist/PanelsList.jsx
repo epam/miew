@@ -1,16 +1,17 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   FaInfoCircle, FaFolderOpen, FaQuestionCircle, FaWrench,
 } from 'react-icons/fa';
 import { BsImage } from 'react-icons/bs';
 import { ImEye, ImStarFull } from 'react-icons/im';
 
-import {
-  AboutPanel, GalleryPanel, InfoPanel, RenderSettingsPanel, ToolsPanel,
-} from '../../../containers/panelContainers';
+import AboutPanel from './panels/AboutPanel';
+import GalleryPanel from './panels/GalleryPanel';
+import InfoPanel from './panels/InfoPanel';
+import RenderSettingsPanel from './panels/RenderSettingsPanel';
+import ToolsPanel from './panels/ToolsPanel';
 import LoadPanel from './panels/LoadPanel';
 import PanelsListButton from './PanelsListButton.jsx';
-import { useMiew } from '../../../contexts/MiewContext';
 
 import './PanelsList.scss';
 
@@ -47,19 +48,6 @@ const panels = [
 
 function PanelsList() {
   const [selectedPanel, setSelectedPanel] = useState('Info');
-  const viewer = useMiew();
-
-  useEffect(() => {
-    if (viewer) {
-      viewer.halt();
-      document.getElementsByClassName('miew-canvas')[0].classList.toggle('blur');
-      return () => {
-        viewer.run();
-        document.getElementsByClassName('miew-canvas')[0].classList.toggle('blur');
-      };
-    }
-    return undefined;
-  });
 
   const handlePanelClick = (panel) => () => {
     setSelectedPanel(panel);

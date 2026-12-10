@@ -6,25 +6,23 @@ import { FiMenu, FiChevronRight } from 'react-icons/fi';
 import { AiOutlinePicture } from 'react-icons/ai';
 import { GiDrop } from 'react-icons/gi';
 
-import TitlebarButton from '../../../containers/TitlebarButtonContainer';
-import {
-  showDisplayColor,
-  showDisplayMode,
-  showTerminal,
-  showNav,
-} from '../../../actions';
+import TitlebarButton from './titlebarButton/TitlebarButton.jsx';
+import { useShellState } from '../../../contexts/ShellStateContext';
 
 import './TitleBar.scss';
 
 // TODO move title to separate componen
 // TODO solve the font for the whole app
 
-const Titlebar = ({ loadingStage, isPanelListVisible }) => {
+const Titlebar = ({ loadingStage }) => {
+  const {
+    isPanelListVisible, toggleTerminal, togglePanelList, togglePopover,
+  } = useShellState();
   const menuButton = (
     <TitlebarButton
       content={<FiMenu />}
       tip="Menu"
-      dispatchFunction={showNav}
+      onClick={togglePanelList}
     />
   );
 
@@ -36,7 +34,7 @@ const Titlebar = ({ loadingStage, isPanelListVisible }) => {
         {menuButton}
         <TitlebarButton
           content={<FiChevronRight />}
-          dispatchFunction={showTerminal}
+          onClick={toggleTerminal}
           tip="Terminal"
         />
       </ButtonGroup>
@@ -47,13 +45,13 @@ const Titlebar = ({ loadingStage, isPanelListVisible }) => {
 
       <ButtonGroup>
         <TitlebarButton
-          dispatchFunction={showDisplayMode}
+          onClick={() => togglePopover('mode')}
           content={<AiOutlinePicture />}
           tip="Display mode"
           preferenceTrigger="mode"
         />
         <TitlebarButton
-          dispatchFunction={showDisplayColor}
+          onClick={() => togglePopover('colorer')}
           content={<GiDrop />}
           tip="Display color"
           preferenceTrigger="colorer"

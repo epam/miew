@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { Modal, Button } from 'react-bootstrap';
 import { BiLogIn, BiLogOut, BiRefresh } from 'react-icons/bi';
 import { RiArrowUpDownFill, RiSave3Fill, RiCameraFill } from 'react-icons/ri';
 import { BsLink45Deg, BsFileText } from 'react-icons/bs';
 
-import { showNav } from '../../../../../actions';
 import { useMiew } from '../../../../../contexts/MiewContext';
+import { useShellState } from '../../../../../contexts/ShellStateContext';
 
 import './ToolsPanel.scss';
 
 const ToolsPanel = () => {
-  const dispatch = useDispatch();
+  const { togglePanelList } = useShellState();
   const viewer = useMiew();
   const [modelInfo, setModelInfo] = useState({});
   const panels = [
     {
       name: 'Assign secondary structure',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.dssp();
       },
       Icon: RiArrowUpDownFill,
@@ -26,7 +25,7 @@ const ToolsPanel = () => {
     {
       name: 'Reset view',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.resetView();
       },
       Icon: BiRefresh,
@@ -34,7 +33,7 @@ const ToolsPanel = () => {
     {
       name: 'Screenshot',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.screenshotSave();
       },
       Icon: RiCameraFill,
@@ -52,7 +51,7 @@ const ToolsPanel = () => {
     {
       name: 'Save settings',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.saveSettings();
       },
       Icon: BiLogIn,
@@ -60,7 +59,7 @@ const ToolsPanel = () => {
     {
       name: 'Restore settings',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.restoreSettings();
       },
       Icon: BiLogOut,
@@ -68,7 +67,7 @@ const ToolsPanel = () => {
     {
       name: 'Reset settings',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.resetSettings();
       },
       Icon: BiRefresh,
@@ -76,7 +75,7 @@ const ToolsPanel = () => {
     {
       name: 'Export FBX',
       handler: () => {
-        dispatch(showNav());
+        togglePanelList();
         viewer.save({ fileType: 'fbx' });
       },
       Icon: RiSave3Fill,

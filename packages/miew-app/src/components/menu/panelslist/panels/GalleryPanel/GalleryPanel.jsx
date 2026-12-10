@@ -1,8 +1,7 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 
-import { showNav } from '../../../../../actions';
 import { useMiew } from '../../../../../contexts/MiewContext';
+import { useShellState } from '../../../../../contexts/ShellStateContext';
 
 import './GalleryPanel.scss';
 
@@ -69,7 +68,7 @@ const galleryPanels = [
 ];
 
 function GalleryPanel() {
-  const dispatch = useDispatch();
+  const { togglePanelList } = useShellState();
   const viewer = useMiew();
 
   const renderGalleryButtons = () => galleryPanels.map(({
@@ -79,7 +78,7 @@ function GalleryPanel() {
         key={index}
         className="gallery-panel-button"
         onClick={() => {
-          dispatch(showNav());
+          togglePanelList();
           viewer.load(value).then(() => viewer.setOptions(query || ''));
         }}
       >

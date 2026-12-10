@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import MiewViewport from './MiewViewport.jsx';
 import { useMiew } from '../../contexts/MiewContext';
+import createMockMiew from '../../testUtils/createMockMiew';
 
 let miewReactViewerProps;
 
@@ -13,45 +14,6 @@ jest.mock('miew-react', () => {
 
   return MockMiewReactViewer;
 });
-
-function createMockMiew() {
-  const handlers = {};
-  const settingHandlers = {};
-
-  return {
-    logger: { level: 'info' },
-    addEventListener: jest.fn((name, callback) => {
-      handlers[name] = callback;
-    }),
-    removeEventListener: jest.fn((name, callback) => {
-      if (handlers[name] === callback) {
-        delete handlers[name];
-      }
-    }),
-    settings: {
-      addEventListener: jest.fn((name, callback) => {
-        settingHandlers[name] = callback;
-      }),
-      removeEventListener: jest.fn((name, callback) => {
-        if (settingHandlers[name] === callback) {
-          delete settingHandlers[name];
-        }
-      }),
-    },
-    run: jest.fn(),
-    halt: jest.fn(),
-    emit(name, event = {}) {
-      if (handlers[name]) {
-        handlers[name](event);
-      }
-    },
-    emitSetting(name, event = {}) {
-      if (settingHandlers[name]) {
-        settingHandlers[name](event);
-      }
-    },
-  };
-}
 
 const MiewConsumer = () => {
   const miew = useMiew();

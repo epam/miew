@@ -5,11 +5,10 @@ import Miew from 'miew';
 import './DisplayPreference.scss';
 import Thumbnail from './thumbnail/Thumbnail.jsx';
 import { useMiew } from '../../../contexts/MiewContext';
+import { useShellState } from '../../../contexts/ShellStateContext';
 
-function DisplayPreferences({
-  showDisplayPreference,
-  preferenceName,
-}) {
+function DisplayPreferences({ preferenceName }) {
+  const { closePopover } = useShellState();
   const ref = useRef();
   const viewer = useMiew();
 
@@ -35,7 +34,7 @@ function DisplayPreferences({
       onClick={() => {
         if (viewer) {
           viewer.rep({ [preferenceName]: id });
-          showDisplayPreference();
+          closePopover(preferenceName);
         }
       }}
     />
@@ -58,7 +57,7 @@ function DisplayPreferences({
     }
 
     if (!pane.contains(element)) {
-      showDisplayPreference();
+      closePopover(preferenceName);
     }
   };
 

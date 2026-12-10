@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import rootReducer from './reducers';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { ShellStateProvider } from './contexts/ShellStateContext';
 import App from './components/App.jsx';
 
 const store = configureStore({
@@ -15,7 +16,9 @@ if (container) {
   const root = createRoot(container);
   root.render(
     <Provider store={store}>
-      <App />
+      <ShellStateProvider>
+        <App />
+      </ShellStateProvider>
     </Provider>,
   );
 }
