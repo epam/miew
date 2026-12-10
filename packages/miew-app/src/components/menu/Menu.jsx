@@ -11,7 +11,7 @@ const Menu = () => {
   return <div id="miew-menu">
       <Titlebar/>
       {isPanelListVisible && <PanelList/>}
-      {popover && <DisplayPreference preferenceName={popover}/>}
+      {popover && <DisplayPreference key={popover} preferenceName={popover}/>}
       <Terminal isTerminalVisible={isTerminalVisible}/>
     </div>;
 };

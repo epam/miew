@@ -105,4 +105,13 @@ describe('<App> shell state', () => {
     fireEvent.click(screen.getByLabelText('Display color'));
     expect(open()).toEqual([]);
   });
+
+  it('closes a switched-to popover on an outside click', () => {
+    renderApp();
+    fireEvent.click(screen.getByLabelText('Display mode'));
+    fireEvent.click(screen.getByLabelText('Display color'));
+
+    fireEvent.click(document.body);
+    expect(document.querySelectorAll('.display-preference')).toHaveLength(0);
+  });
 });
