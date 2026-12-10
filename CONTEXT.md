@@ -24,9 +24,17 @@ _Avoid_: Fold, motif
 
 ### Visualization
 
-**Viewer**:
-The primary 3D WebGL engine and canvas orchestrator controlling scene rendering, cameras, animations, and input events.
-_Avoid_: Canvas, player, window
+**Miew**:
+The primary 3D WebGL engine and canvas orchestrator controlling scene rendering, cameras, animations, and input events. One instance per canvas.
+_Avoid_: Viewer (collides with the `<Viewer />` React component), canvas, player, window
+
+**Engine State**:
+State owned by a Miew instance: its settings, Representations, loaded Complexes, and loading status. Can change without any UI involvement (terminal commands, keyboard shortcuts, automatic adjustments), so UI code reads it live and never copies it.
+_Avoid_: Viewer state, app state, store state
+
+**Shell State**:
+UI-only state owned by the application around a Miew instance, such as which panels are open. Meaningless to the engine.
+_Avoid_: App state, UI state, store state
 
 **Representation**:
 A visual entity defining how a selected subset of a Complex is rendered, combining a Mode, Colorer, Material, and Selector.
