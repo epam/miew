@@ -7,7 +7,7 @@ import { AiOutlinePicture } from 'react-icons/ai';
 import { GiDrop } from 'react-icons/gi';
 
 import TitlebarButton from './titlebarButton/TitlebarButton.jsx';
-import { useShellState } from '../../../contexts/ShellStateContext';
+import { useShellState, useShellActions } from '../../../contexts/ShellStateContext';
 
 import './TitleBar.scss';
 
@@ -15,9 +15,8 @@ import './TitleBar.scss';
 // TODO solve the font for the whole app
 
 const Titlebar = ({ loadingStage }) => {
-  const {
-    isPanelListVisible, toggleTerminal, togglePanelList, togglePopover,
-  } = useShellState();
+  const { isPanelListVisible } = useShellState();
+  const { toggleTerminal, togglePanelList, togglePopover } = useShellActions();
   const menuButton = (
     <TitlebarButton
       content={<FiMenu />}

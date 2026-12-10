@@ -5,10 +5,10 @@ import Miew from 'miew';
 import './DisplayPreference.scss';
 import Thumbnail from './thumbnail/Thumbnail.jsx';
 import { useMiew } from '../../../contexts/MiewContext';
-import { useShellState } from '../../../contexts/ShellStateContext';
+import { useShellActions } from '../../../contexts/ShellStateContext';
 
 function DisplayPreferences({ preferenceName }) {
-  const { closePopover } = useShellState();
+  const { closePopover } = useShellActions();
   const ref = useRef();
   const miew = useMiew();
 

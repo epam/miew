@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { useMiew } from '../../../../../contexts/MiewContext';
-import { useShellState } from '../../../../../contexts/ShellStateContext';
+import { useShellActions } from '../../../../../contexts/ShellStateContext';
 
 import './GalleryPanel.scss';
 
@@ -68,7 +68,7 @@ const galleryPanels = [
 ];
 
 function GalleryPanel() {
-  const { togglePanelList } = useShellState();
+  const { togglePanelList } = useShellActions();
   const miew = useMiew();
 
   const renderGalleryButtons = () => galleryPanels.map(({

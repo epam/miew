@@ -5,12 +5,12 @@ import { RiArrowUpDownFill, RiSave3Fill, RiCameraFill } from 'react-icons/ri';
 import { BsLink45Deg, BsFileText } from 'react-icons/bs';
 
 import { useMiew } from '../../../../../contexts/MiewContext';
-import { useShellState } from '../../../../../contexts/ShellStateContext';
+import { useShellActions } from '../../../../../contexts/ShellStateContext';
 
 import './ToolsPanel.scss';
 
 const ToolsPanel = () => {
-  const { togglePanelList } = useShellState();
+  const { togglePanelList } = useShellActions();
   const miew = useMiew();
   const [modelInfo, setModelInfo] = useState({});
   const panels = [
