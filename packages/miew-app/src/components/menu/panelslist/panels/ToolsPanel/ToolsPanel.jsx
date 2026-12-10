@@ -11,14 +11,14 @@ import './ToolsPanel.scss';
 
 const ToolsPanel = () => {
   const { togglePanelList } = useShellState();
-  const viewer = useMiew();
+  const miew = useMiew();
   const [modelInfo, setModelInfo] = useState({});
   const panels = [
     {
       name: 'Assign secondary structure',
       handler: () => {
         togglePanelList();
-        viewer.dssp();
+        miew.dssp();
       },
       Icon: RiArrowUpDownFill,
     },
@@ -26,7 +26,7 @@ const ToolsPanel = () => {
       name: 'Reset view',
       handler: () => {
         togglePanelList();
-        viewer.resetView();
+        miew.resetView();
       },
       Icon: BiRefresh,
     },
@@ -34,25 +34,25 @@ const ToolsPanel = () => {
       name: 'Screenshot',
       handler: () => {
         togglePanelList();
-        viewer.screenshotSave();
+        miew.screenshotSave();
       },
       Icon: RiCameraFill,
     },
     {
       name: 'Get URL',
-      handler: () => setModelInfo({ title: 'URL', isOpen: true, body: viewer.getURL({ settings: true, view: true }) }),
+      handler: () => setModelInfo({ title: 'URL', isOpen: true, body: miew.getURL({ settings: true, view: true }) }),
       Icon: BsLink45Deg,
     },
     {
       name: 'Get script',
-      handler: () => setModelInfo({ title: 'Script', isOpen: true, body: viewer.getScript() }),
+      handler: () => setModelInfo({ title: 'Script', isOpen: true, body: miew.getScript() }),
       Icon: BsFileText,
     },
     {
       name: 'Save settings',
       handler: () => {
         togglePanelList();
-        viewer.saveSettings();
+        miew.saveSettings();
       },
       Icon: BiLogIn,
     },
@@ -60,7 +60,7 @@ const ToolsPanel = () => {
       name: 'Restore settings',
       handler: () => {
         togglePanelList();
-        viewer.restoreSettings();
+        miew.restoreSettings();
       },
       Icon: BiLogOut,
     },
@@ -68,7 +68,7 @@ const ToolsPanel = () => {
       name: 'Reset settings',
       handler: () => {
         togglePanelList();
-        viewer.resetSettings();
+        miew.resetSettings();
       },
       Icon: BiRefresh,
     },
@@ -76,7 +76,7 @@ const ToolsPanel = () => {
       name: 'Export FBX',
       handler: () => {
         togglePanelList();
-        viewer.save({ fileType: 'fbx' });
+        miew.save({ fileType: 'fbx' });
       },
       Icon: RiSave3Fill,
     },

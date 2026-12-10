@@ -69,7 +69,7 @@ const galleryPanels = [
 
 function GalleryPanel() {
   const { togglePanelList } = useShellState();
-  const viewer = useMiew();
+  const miew = useMiew();
 
   const renderGalleryButtons = () => galleryPanels.map(({
     label, image, value, query,
@@ -79,7 +79,7 @@ function GalleryPanel() {
         className="gallery-panel-button"
         onClick={() => {
           togglePanelList();
-          viewer.load(value).then(() => viewer.setOptions(query || ''));
+          miew.load(value).then(() => miew.setOptions(query || ''));
         }}
       >
         <img src={`images/${image}.png`} />

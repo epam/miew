@@ -10,7 +10,7 @@ import { useShellState } from '../../../contexts/ShellStateContext';
 function DisplayPreferences({ preferenceName }) {
   const { closePopover } = useShellState();
   const ref = useRef();
-  const viewer = useMiew();
+  const miew = useMiew();
 
   // Memoize instances to avoid recreating them on every render
   const instances = useMemo(() => {
@@ -18,11 +18,11 @@ function DisplayPreferences({ preferenceName }) {
     return registry.all.map((E) => new E());
   }, [preferenceName]);
 
-  if (!viewer) {
+  if (!miew) {
     return null;
   }
 
-  const repr = viewer.rep(viewer.repCurrent());
+  const repr = miew.rep(miew.repCurrent());
 
   const Thumbnails = instances.map(({ shortName, id }, index) => (
     <Thumbnail
@@ -32,8 +32,8 @@ function DisplayPreferences({ preferenceName }) {
       selected={repr[preferenceName] === id}
       preferenceName={preferenceName}
       onClick={() => {
-        if (viewer) {
-          viewer.rep({ [preferenceName]: id });
+        if (miew) {
+          miew.rep({ [preferenceName]: id });
           closePopover(preferenceName);
         }
       }}
