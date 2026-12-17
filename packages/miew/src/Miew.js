@@ -270,12 +270,12 @@ Miew.prototype.init = function () {
 
   this._msgMode = createElement(
     'div',
-    { class: 'mode-message overlay' },
+    { class: 'miew-mode-message miew-overlay' },
     createElement('p', {}, 'COMPONENT EDIT MODE'),
   );
   this._msgAtomInfo = createElement(
     'div',
-    { class: 'atom-info overlay' },
+    { class: 'miew-atom-info miew-overlay' },
     createElement('p', {}, ''),
   );
 

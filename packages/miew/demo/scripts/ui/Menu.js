@@ -2002,7 +2002,7 @@ Menu.prototype._hideToolbarPanel = function () {
 Menu.prototype._onMenuOn = function () {
   // Stop rendering to lower CPU load
   this._viewer.halt();
-  $(`${this._menuId} .overlay`).hide();
+  $(`${this._menuId} .miew-overlay`).hide();
   this._reprListChanged = false;
   this._initPresetsPanel();
   this._hideToolbarPanel();
@@ -2011,7 +2011,7 @@ Menu.prototype._onMenuOn = function () {
 };
 
 Menu.prototype._onTerminalOn = function () {
-  $(`${this._menuId} .overlay`).hide();
+  $(`${this._menuId} .miew-overlay`).hide();
   this._viewer.enableHotKeys(false);
   this._hideToolbarPanel();
   this.showTerminal();
@@ -2027,14 +2027,14 @@ Menu.prototype._onMenuOff = function () {
 
   this.hide();
   this._viewer.run();
-  $(`${this._menuId} .overlay`).show();
+  $(`${this._menuId} .miew-overlay`).show();
   this._fixKeyboard();
 };
 
 Menu.prototype._onTerminalOff = function () {
   this.hideTerminal();
   this._viewer.enableHotKeys(true);
-  $(`${this._menuId} .overlay`).show();
+  $(`${this._menuId} .miew-overlay`).show();
   this._fixKeyboard();
 };
 
