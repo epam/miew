@@ -33,6 +33,8 @@ $light-color: #ccc;
   }
 }
 
+// TEMPORARY WORKAROUND (#727): minimal default overlay look, anchored to .miew-canvas.
+// Remove together with the overlays (#595). Host styles must load after this file to override it.
 .mode-message {
   position: absolute;
   top: 10px;
@@ -49,8 +51,18 @@ $light-color: #ccc;
 }
 
 .atom-info {
-  margin: 10px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 4px;
+  color: $titlebar-color;
+  background-color: $dark-gray;
   text-align: left;
+  opacity: 0;
+
+  p {
+    margin: 10px;
+  }
 }
 
 .overlay {

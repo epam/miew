@@ -268,18 +268,16 @@ Miew.prototype.init = function () {
   _setContainerContents(container, elem);
   this._container = elem;
 
-  const frag = document.createDocumentFragment();
-  frag.appendChild(this._msgMode = createElement(
+  this._msgMode = createElement(
     'div',
     { class: 'mode-message overlay' },
     createElement('p', {}, 'COMPONENT EDIT MODE'),
-  ));
-  frag.appendChild(this._msgAtomInfo = createElement(
+  );
+  this._msgAtomInfo = createElement(
     'div',
     { class: 'atom-info overlay' },
     createElement('p', {}, ''),
-  ));
-  container.appendChild(frag);
+  );
 
   if (this._gfx !== null) { // block double init
     return true;
@@ -601,6 +599,12 @@ Miew.prototype._initGfx = function () {
   this._embedWebXR(settings.now.stereo === 'WEBVR');
 
   this._container.appendChild(gfx.renderer2d.getElement());
+
+  // TEMPORARY WORKAROUND (#727, remove with #595): attach the built-in overlays to the viewer's own
+  // container, which the default stylesheet positions, so they render over the canvas in any host.
+  // They are blurred together with .miew-canvas by miew-app, which is intended.
+  this._container.appendChild(this._msgMode);
+  this._container.appendChild(this._msgAtomInfo);
 
   // add FPS counter
   const stats = new Stats();
