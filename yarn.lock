@@ -9940,7 +9940,7 @@ __metadata:
     stylelint: ^18.1.0
     stylelint-config-standard-scss: ^18.0.0
     terser-webpack-plugin: ^5.6.1
-    three: 0.153.0
+    three: 0.187.0
     toastr: ^2.1.4
     webpack: ^5.113.0
     webpack-cli: ^7.3.1
@@ -13422,10 +13422,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"three@npm:0.153.0":
-  version: 0.153.0
-  resolution: "three@npm:0.153.0"
-  checksum: 68899ca90e048967a83866a1d54a9d28bba3532d228ede9e4c2a3b9bec347c31d8bb633eeaf7828397d2419cded8f57cf32f2a9c037a3587d45122e793ddc0c4
+"three@npm:0.187.0":
+  version: 0.187.0
+  resolution: "three@npm:0.187.0"
+  checksum: 05621780e26634a2607ec082824871ef64da823a8c3b7e693ab406886c2b71b11ff8431a08c3abf0ebeaa74d8ee23237f71125fa9859b9727c20986b53f97a42
   languageName: node
   linkType: hard
 

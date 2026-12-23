@@ -18,7 +18,7 @@ test('SEMVER accepts release and prerelease versions only', () => {
 });
 
 test('setPackageVersion changes only the top-level version and keeps formatting', () => {
-  const text = '{\n  "name": "miew",\n  "version": "0.12.0",\n  "dependencies": {\n    "three": "0.153.0"\n  }\n}\n';
+  const text = '{\n  "name": "miew",\n  "version": "0.12.0",\n  "dependencies": {\n    "three": "0.187.0"\n  }\n}\n';
   const out = setPackageVersion(text, '0.13.0');
 
   assert.equal(out, text.replace('"version": "0.12.0"', '"version": "0.13.0"'));
@@ -52,8 +52,8 @@ test('replaceVersionStrings leaves ranges, workspace links and other packages al
   const text = [
     '"miew": "workspace:^"',
     '"miew": "^0.12.0"',
-    '"three": "0.153.0"',
-    'https://unpkg.com/three@0.153.0/build/three.min.js',
+    '"three": "0.187.0"',
+    'https://unpkg.com/three@0.187.0/build/three.min.js',
     'https://unpkg.com/lodash@^4.18.1/lodash.js',
   ].join('\n');
   const { text: out, count } = replaceVersionStrings(text, '0.13.0');
