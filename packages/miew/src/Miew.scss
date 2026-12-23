@@ -33,7 +33,9 @@ $light-color: #ccc;
   }
 }
 
-.mode-message {
+// TEMPORARY WORKAROUND (#727): minimal default overlay look, anchored to .miew-canvas.
+// Remove together with the overlays (#595). Host styles must load after this file to override it.
+.miew-mode-message {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -48,11 +50,21 @@ $light-color: #ccc;
   opacity: 0;
 }
 
-.atom-info {
-  margin: 10px;
+.miew-atom-info {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 4px;
+  color: $titlebar-color;
+  background-color: $dark-gray;
   text-align: left;
+  opacity: 0;
+
+  p {
+    margin: 10px;
+  }
 }
 
-.overlay {
+.miew-overlay {
   pointer-events: none;
 }

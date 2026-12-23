@@ -24,7 +24,7 @@ $back-gray: 32;
 $menu-gray: calc(#{$titlebar-alpha} * #{$titlebar-gray} + (1 - #{$titlebar-alpha}) * #{$back-gray});
 $selection-panel-row-height: 42px;
 
-.mode-message {
+.miew-mode-message {
   top: calc(#{$titlebar-height} + 10px);
   width: 200px;
   height: 50px;
@@ -67,7 +67,7 @@ $selection-panel-row-height: 42px;
   }
 }
 
-.atom-info {
+.miew-atom-info {
   position: absolute;
   top: calc(#{$titlebar-height} + 10px);
   right: 10px;
