@@ -174,7 +174,7 @@ class GROParser extends Parser {
         reader.next();
       } else break;
     }
-    /* If number of atoms in second line is less then actual atoms in file */
+    /* If number of atoms in second line is greater than actual atoms in file */
     if (counter < this._numAtoms) {
       this._complex.error = {
         message: 'File ended unexpectedly.',

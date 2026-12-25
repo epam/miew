@@ -132,10 +132,10 @@ class ExtrudedObjectsGeometry extends ChunkedObjectsGeometry {
 
   // Counting normals:
   // - Slope
-  //   Radius changes throught part => normals aren't parallel with the plane contains section points
+  //   Radius changes throughout the part => normals aren't parallel to the plane containing section points
   //   normal = vTangentInSectionPlane x vToSuchPointInPrevSection (all vectors are scaled for being 1 in length)
   // - No slope
-  //   Radius doesn't change throught part => normals are parallel with the plane contains section points
+  //   Radius doesn't change throughout the part => normals are parallel to the plane containing section points
   //   normal = vToPrevPointInSection + vToNextPointInSection (all vectors are scaled for being 1 in length)
   _countNormalsInRing(ptsCount, vtxIdx, isSlope, shiftToExtraPt) {
     const tmpShape = this._tmpShape;
