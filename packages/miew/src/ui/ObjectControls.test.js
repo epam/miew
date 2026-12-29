@@ -7,6 +7,8 @@ import settings from '../settings';
 
 chai.use(dirtyChai);
 
+const EPSILON = 1e-9;
+
 describe('ObjectControls', () => {
   let object;
   let objectPivot;
@@ -284,6 +286,39 @@ describe('ObjectControls', () => {
       });
 
       expect(controls.getScale()).to.equal(initialScale);
+    });
+  });
+
+  describe('orientation normalization', () => {
+    it('setOrientation normalizes a non-unit quaternion', () => {
+      controls.setOrientation(new THREE.Quaternion(0, 0.5, 0, 0.5));
+
+      const q = controls.getOrientation();
+      expect(q.length()).to.be.closeTo(1, EPSILON);
+      expect(q.x).to.be.closeTo(0, EPSILON);
+      expect(q.y).to.be.closeTo(Math.SQRT1_2, EPSILON);
+      expect(q.z).to.be.closeTo(0, EPSILON);
+      expect(q.w).to.be.closeTo(Math.SQRT1_2, EPSILON);
+    });
+
+    it('rotate keeps the object orientation unit length', () => {
+      object.quaternion.set(0, 0, 0, 1.01);
+
+      controls.rotate(new THREE.Quaternion(0, 1, 0, 1));
+
+      expect(object.quaternion.length()).to.be.closeTo(1, EPSILON);
+    });
+
+    it('rotate dispatches a unit quaternion', () => {
+      const changeSpy = sinon.spy();
+      controls.addEventListener('change', changeSpy);
+
+      controls.rotate(new THREE.Quaternion(0, 1, 0, 1));
+
+      expect(changeSpy).to.be.calledOnce();
+      const event = changeSpy.firstCall.args[0];
+      expect(event.action).to.equal('rotate');
+      expect(event.quaternion.length()).to.be.closeTo(1, EPSILON);
     });
   });
 });
