@@ -5,14 +5,15 @@ so it works with the most popular module loading schemes:
 
   - `<script>` tag defining a global variable `Miew`,
   - [Require.js] AMD module `Miew`,
-  - CommonJS module for [Node.js], [Browserify], and [Webpack],
+  - CommonJS module for [Node.js], [Browserify] (currently broken, see [below](#browserify)),
+    and [Webpack],
   - ES2015 module for [Rollup].
 
 The browser bundle already includes the required third-party dependencies (including Three.js),
 so you usually do not need to load `three` or `lodash` separately in the browser.
 
 Please note that Miew does not work under [Node.js] directly since the major viewer requirement
-is WebGL rendering. However, you still can install it via [NPM] and `require` it in your
+is WebGL 2 rendering. However, you still can install it via [NPM] and `require` it in your
 browserify or webpack-based projects.
 
 When bundling Miew for the browser with [Webpack], [Rollup], or a similar tool, import the package
@@ -28,6 +29,7 @@ in the browser.
 [Browserify]: http://browserify.org/
 [Rollup]: https://rollupjs.org/
 [NPM]: https://www.npmjs.com/
+[#717]: https://github.com/epam/miew/issues/717
 
 ## Browser Globals
 
@@ -111,6 +113,10 @@ _package.json_
 ```
 
 ## Browserify
+
+**Currently broken:** Browserify 17 cannot parse Three.js 0.184 and later, which Miew uses since
+the Three.js 0.187 update, so this scheme does not work with current Miew builds
+until [#717] is fixed. Use [Webpack] or the browser bundle instead.
 
 _index.html_
 

@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- Add a `Miew.bundle.min.js` build that includes Three.js and lodash, so a page needs only one
+  `<script>` tag. The examples, the READMEs and `docs/tutorials/embed.md` now use it instead of
+  separate `lodash`, `three` and `miew` script tags.
+
+### Changed
+
+- **BREAKING CHANGE:** Bump three.js from r153 to r187. Can break your code only if you rely on
+  specific three.js API yourself. The `Miew.js` and `Miew.min.js` builds still treat three.js as
+  an external and now expect version 0.187 (the global `THREE` in a browser).
+- **BREAKING CHANGE:** When bundling Miew for the browser, import the package by name
+  (`import Miew from 'miew'`) or use `dist/Miew.module.js`. Do not import `dist/Miew.js` by path:
+  its CommonJS entry of three.js 0.187 calls `process.emitWarning`, which throws
+  `ReferenceError: process is not defined` in the browser.
+- Three.js r163 and later no longer fall back to WebGL 1. Miew has required WebGL 2 since 0.12.0,
+  so this does not add a new requirement.
+- Scale the directional and ambient light intensities by π to match the physically based light
+  units of newer three.js, so the scene looks the same as before.
+
+### Removed
+
+- Remove the `build:examples:browserify` script together with the Browserify example bundle,
+  because Browserify 17 cannot parse three.js 0.184 and later (see [#717][]). The Browserify
+  example page and the Browserify tutorial in `docs/tutorials/embed.md` are marked as broken
+  until that is fixed.
+
+[#717]: https://github.com/epam/miew/issues/717
+
+### Fixed
+
+- Normalize quaternions in `ObjectControls` (`rotate`, `setOrientation` and the mouse, inertial
+  and auto-rotation paths), so the object orientation stays a unit quaternion.
+
 ## [0.13.0] - 2026-11-30
 
 ### Added
