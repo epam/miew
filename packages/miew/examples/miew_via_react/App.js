@@ -5,7 +5,7 @@ import SpeedButton from './controls/SpeedButton';
 import InfoPanel from './controls/InfoPanel';
 import LoadButton from './controls/LoadButton';
 import ChangeRepOptButton from './controls/ChangeRepOptButton';
-import Miew from '../../dist/Miew';
+import Miew from '../../dist/Miew.module';
 import MiewContext from './MiewContext';
 
 const style = {

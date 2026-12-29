@@ -6,7 +6,7 @@ Guidance for AI coding agents working in the Miew monorepo.
 
 ## Subsystems & Invariants
 
-- **Core Library (`packages/miew`)**: Pure ES6+ / Three.js 0.153 3D visualization engine. Framework-agnostic (never import React). Mutable scene graph and object pooling for 60 FPS performance on large complexes.
+- **Core Library (`packages/miew`)**: Pure ES6+ / Three.js 0.187 3D visualization engine. Framework-agnostic (never import React). Mutable scene graph and object pooling for 60 FPS performance on large complexes.
 - **React Components (`packages/miew-react`)**: Declarative React 19 wrapper component (`<Miew />`).
 - **Modern Web App (`packages/miew-app`)**: React 19 + Redux Toolkit + React-Bootstrap web application replacing the legacy demo. Requires responsive mobile and touch support.
 
